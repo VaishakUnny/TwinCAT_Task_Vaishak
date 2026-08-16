@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
+  <DUT Name="E_PanelState" Id="{cc5162d4-cf1e-4f2c-9d3b-9af0ea5d0234}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_PanelState :
+(
+	IDLE := 0, // Waiting for commands across all panels
+	VALIDATION := 5,
+	STEPPING := 10,
+	EXECUTE := 15,
+	FAULT := 20
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

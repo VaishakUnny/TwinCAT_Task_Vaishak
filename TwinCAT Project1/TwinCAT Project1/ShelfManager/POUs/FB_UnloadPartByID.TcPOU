@@ -1,0 +1,226 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
+  <POU Name="FB_UnloadPartByID" Id="{a8ebff91-80f2-4b84-8a18-4c1f5243ab97}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_UnloadPartByID
+VAR_INPUT
+	{attribute 'TcEncoding' := 'UTF-8'}
+    sPartID          : STRING[23];
+	
+END_VAR
+
+VAR_IN_OUT
+	{attribute 'TcEncoding' := 'UTF-8'}
+    arrShelf           : ARRAY[1..42] OF STRING[23]; // Reference to GVL.arrShelf
+    iGlobalShelfNumber : INT; // Reference to GVL.iGlobalShelfNumber
+	
+END_VAR
+
+VAR_OUTPUT
+	{attribute 'TcEncoding' := 'UTF-8'}
+	sMessage         : STRING;
+	{attribute 'TcEncoding' := 'UTF-8'}
+    sFaultMessage    : STRING;
+    bFaultActive     : BOOL;
+	
+END_VAR
+
+VAR
+	eState : E_PanelState := E_PanelState.IDLE; // State machine step
+    bButtonReleased  : BOOL := TRUE;
+    tStepTimer       : TON; // Steps the robot visually at 300ms intervals
+    iTargetShelf     : INT := 0; // Found shelf index
+	{attribute 'TcEncoding' := 'UTF-8'}
+    sPartIDToUnload  : STRING[23]; // Saving the ID being deleting to show in VISU screen
+    
+    // FIFO Helpers
+    i : INT;                       
+    j : INT;                       
+    bFound : BOOL;
+	
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Control Panel : Unloader by PartID
+
+// Configure the stepping timer (300ms per step)
+tStepTimer(PT := T#300MS);
+
+// Main State Machine
+CASE eState OF
+    E_PanelState.IDLE: // Idle State: Wait for the user's action
+        // Handled directly by GoToShelfAndRemove and ClearDisplay methods
+        
+    E_PanelState.STEPPING: // Stepping State: Move the robot step by step to target shelf
+        IF iGlobalShelfNumber = iTargetShelf THEN // If robot has arrived at the correct shelf space
+            tStepTimer(IN := FALSE);
+            eState := E_PanelState.EXECUTE;
+        ELSE
+            tStepTimer(IN := TRUE); // Run the movement delay for stepping
+            
+            IF tStepTimer.Q THEN
+                tStepTimer(IN := FALSE); // Reset timer
+                
+                // Sequentially step towards the target
+                iGlobalShelfNumber := iGlobalShelfNumber + 1;
+                IF iGlobalShelfNumber > 42 THEN
+                    iGlobalShelfNumber := 1;
+                END_IF
+            END_IF
+        END_IF
+        
+    E_PanelState.EXECUTE: // Unloading State: Delete the part, adjust FIFO Queue, display success
+        arrShelf[iTargetShelf] := ''; // Clear database cell
+        
+        // Update FIFO queue: Find where this shelf was in queue and remove it
+        FOR i := 1 TO GVL.iHistoryCount BY 1 DO
+            IF GVL.arrHistory[i] = iTargetShelf THEN
+                // Shift subsequent history elements left
+                FOR j := i TO 41 BY 1 DO
+                    GVL.arrHistory[j] := GVL.arrHistory[j + 1];
+                END_FOR
+                GVL.arrHistory[42] := 0;
+                GVL.iHistoryCount := GVL.iHistoryCount - 1;
+                EXIT;
+            END_IF
+        END_FOR
+        
+        // Show success message
+        sMessage := CONCAT('Removed Part ID: ', sPartIDToUnload);
+		GVL.iActivePanel := 0; // Release panel lock on completion
+        eState := E_PanelState.IDLE; // Return to idle
+        
+    E_PanelState.FAULT: // FAULT reset state
+        // Handled by ResetError Method
+END_CASE
+
+
+// Priority overrides
+
+// Master Global Reset
+IF GVL.bGlobalReset THEN
+    iGlobalShelfNumber := 1;
+    eState := E_PanelState.IDLE;
+    sMessage := '';
+    sFaultMessage := '';
+    tStepTimer(IN := FALSE);
+	GVL.iActivePanel := 0;  // Release lock on Global Reset
+END_IF
+
+// FAULT state
+bFaultActive := (eState = E_PanelState.FAULT);
+]]></ST>
+    </Implementation>
+    <Method Name="M_ClearDisplay" Id="{9f6b1cf0-65ea-4701-bfaa-54ea8380e3b7}">
+      <Declaration><![CDATA[METHOD M_ClearDisplay : BOOL
+VAR_INPUT
+	bClearDisplay : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF bClearDisplay THEN
+	sMessage := '';
+	M_ClearDisplay := TRUE;
+ELSE
+	M_ClearDisplay := FALSE;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_GoToShelfAndRemove" Id="{d4d1dcab-72f4-40a4-a855-2dcbabb4a284}">
+      <Declaration><![CDATA[METHOD M_GoToShelfAndRemove : BOOL
+VAR_INPUT
+	bPushGoToShelfAndRemove : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF eState = E_PanelState.IDLE THEN
+	IF bPushGoToShelfAndRemove AND bButtonReleased THEN
+            bButtonReleased := FALSE; 
+			
+			// Check if any panel is currently active
+			IF GVL.iActivePanel = 1 THEN
+				sMessage := 'Another Control Panel is Active !';
+				tStepTimer(IN := FALSE);
+				eState := E_PanelState.IDLE;
+				M_GoToShelfAndRemove := FALSE;
+			// Check if input is blank	
+			ELSIF sPartID = '' THEN
+                sFaultMessage := 'Enter a Part ID to search and remove!';
+                eState := E_PanelState.FAULT; // Jump to FAULT state
+                M_GoToShelfAndRemove := FALSE;	
+	
+            ELSE
+                // Scan the array to locate the part ID
+                bFound := FALSE;
+                FOR i := 1 TO 42 BY 1 DO
+                    IF arrShelf[i] = sPartID THEN
+                        iTargetShelf := i;
+                        sPartIDToUnload := sPartID;
+                        bFound := TRUE;
+                        EXIT; // Found the partID and now break the loop
+                    END_IF               		
+                END_FOR
+                
+                IF bFound THEN
+					GVL.iActivePanel := 1; // Lock the panel
+                    tStepTimer(IN := FALSE); // Reset search timer back
+                    eState := E_PanelState.STEPPING; // Because the part exists, Move to visual stepping state.
+					M_GoToShelfAndRemove := TRUE;
+                ELSE
+                    sFaultMessage := 'Part ID does not exist!';
+                    eState := E_PanelState.FAULT; // Move straight to Fault State
+					M_GoToShelfAndRemove := FALSE;
+                END_IF
+            END_IF
+			
+        ELSIF NOT bPushGoToShelfAndRemove THEN
+            bButtonReleased := TRUE;
+			M_GoToShelfAndRemove := FALSE;
+        END_IF
+ELSE
+    M_GoToShelfAndRemove := FALSE;		
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_ResetError" Id="{69e29dc5-d17c-42ce-a1c4-8ab31e1c6316}">
+      <Declaration><![CDATA[METHOD M_ResetError : BOOL
+VAR_INPUT
+	bResetError : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF (eState = E_PanelState.FAULT) THEN
+	IF bResetError THEN
+		sFaultMessage := ''; // Clear the fault message
+		GVL.iActivePanel := 0; // Release lock on FAULT reset
+		eState := E_PanelState.IDLE; // Reset back to idle
+		M_ResetError := TRUE;
+	ELSE
+		M_ResetError := FALSE;
+	END_IF
+ELSE
+	M_ResetError := FALSE;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <LineIds Name="FB_UnloadPartByID">
+      <LineId Id="50" Count="7" />
+      <LineId Id="99" Count="41" />
+      <LineId Id="206" Count="0" />
+      <LineId Id="146" Count="13" />
+      <LineId Id="161" Count="2" />
+      <LineId Id="9" Count="0" />
+    </LineIds>
+    <LineIds Name="FB_UnloadPartByID.M_ClearDisplay">
+      <LineId Id="7" Count="4" />
+      <LineId Id="5" Count="0" />
+    </LineIds>
+    <LineIds Name="FB_UnloadPartByID.M_GoToShelfAndRemove">
+      <LineId Id="10" Count="45" />
+      <LineId Id="5" Count="0" />
+    </LineIds>
+    <LineIds Name="FB_UnloadPartByID.M_ResetError">
+      <LineId Id="7" Count="10" />
+      <LineId Id="5" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

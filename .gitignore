@@ -1,0 +1,43 @@
+# TwinCAT 3
+
+# PLC
+*.plcproj.bak
+*.plcproj.orig
+*.tpy
+*.tclrs
+*.compiled-library
+*.compileinfo
+*.asm
+*.core
+LineIDs.dbg
+LineIDs.dbg.bak
+
+# TwinCAT C++ / TMC
+*.tmcRefac
+
+# TwinCAT project files
+*.tsproj.bak
+*.tsproj.orig
+*.xti.bak
+*.xti.bk?
+*.xti.orig
+*.xtv
+*.xtv.bak
+*.xtv.bk?
+
+# Multiuser
+**/.TcGit/
+
+# Generated folders
+**/_Boot/
+**/_CompileInfo/
+**/_Libraries/
+**/_ModuleInstall/
+**/_Deployment/
+**/_Repository/
+
+# Visual Studio
+**/.vs/
+*.~u
+*.project.~u
+*.suo

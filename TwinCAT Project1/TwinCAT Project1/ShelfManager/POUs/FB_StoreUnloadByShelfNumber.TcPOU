@@ -1,0 +1,359 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
+  <POU Name="FB_StoreUnloadByShelfNumber" Id="{9c60a470-a287-428a-9639-a68bc6590015}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_StoreUnloadByShelfNumber
+VAR_INPUT
+    iInputShelfNum   : INT;
+	{attribute 'TcEncoding' := 'UTF-8'}
+    sPartID          : STRING[23];
+	
+END_VAR
+
+VAR_IN_OUT
+	{attribute 'TcEncoding' := 'UTF-8'}
+    arrShelf           : ARRAY[1..42] OF STRING[23];
+    iGlobalShelfNumber : INT; 
+	
+END_VAR
+
+VAR_OUTPUT
+	{attribute 'TcEncoding' := 'UTF-8'}
+	sMessage         : STRING;
+	{attribute 'TcEncoding' := 'UTF-8'}
+    sFaultMessage    : STRING;
+    bFaultActive     : BOOL;
+	
+END_VAR
+
+VAR
+	eState : E_PanelState := E_PanelState.IDLE; // State machine step
+    bButtonGoReleased : BOOL := TRUE; 
+    bButtonPlaceReleased : BOOL := TRUE;
+    bButtonRemoveReleased : BOOL := TRUE;
+    tStepTimer       : TON; // Steps the robot visually at 300ms intervals
+    iTargetShelf     : INT := 0; 
+    {attribute 'TcEncoding' := 'UTF-8'}
+    sPartIDToUnload  : STRING[23];
+	{attribute 'TcEncoding' := 'UTF-8'}
+	sReplaceMsg          : STRING(255);
+    
+    // Helpers for FIFO updates
+    i : INT;
+    j : INT;
+	
+	eActiveCmd : INT := 0; // 0 is None, 2 is GoToShelf, 3 is PlacePart, 4 is RemovePart (Assigned in respective push button methods)
+	
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Control Panel 4 : Manual Loader and Unloader (by explicit shelf)
+
+// Configure the stepping timer (300ms per step)
+tStepTimer(PT := T#300MS);
+
+// Main state machine
+CASE eState OF
+    E_PanelState.IDLE: // Idle state: Wait for commands (Go to, Place or Remove)
+        // Handled by methods (M_GoToShelf, M_PlacePart, M_RemovePart, M_ClearDisplay)
+		
+	E_PanelState.VALIDATION:
+        IF GVL.iActivePanel = 1 THEN
+			sMessage := 'Another Control Panel is active!';
+			eActiveCmd := 0;
+			eState := E_PanelState.IDLE;	
+		
+		// Command A : GoToShelf
+		ELSIF eActiveCmd = 1 THEN
+			IF iInputShelfNum < 1 OR iInputShelfNum > 42 THEN
+				sFaultMessage := 'Invalid Shelf ID! Must be between 1 and 42.';
+				GVL.iActivePanel := 0;
+				eActiveCmd := 0;
+				eState := E_PanelState.FAULT;
+			ELSE
+				GVL.iActivePanel := 1; // Lock panel
+				iTargetShelf := iInputShelfNum;
+				tStepTimer(IN := FALSE);
+				eActiveCmd := 0;
+				eState := E_PanelState.STEPPING;
+			END_IF
+		
+        // Command B : Place Part		
+		ELSIF eActiveCmd = 2 THEN
+			IF sPartID = '' THEN
+				sFaultMessage := 'If partID not entered, enter it';
+				GVL.iActivePanel := 0;
+				eActiveCmd := 0;
+				eState := E_PanelState.FAULT;
+			ELSIF GVL.bDuplicatePartIDFound THEN
+				sFaultMessage := 'Part ID already exists!';
+				GVL.iActivePanel := 0;
+				eActiveCmd := 0;
+				eState := E_PanelState.FAULT;
+			ELSE
+				GVL.iActivePanel := 1; // Lock panel
+				eState := E_PanelState.EXECUTE; // Jump to EXECUTE
+			END_IF
+			
+		// Command C: Remove Part	
+		ELSIF eActiveCmd = 3 THEN
+			IF arrShelf[iGlobalShelfNumber] = '' THEN
+				sFaultMessage := 'Shelf is empty! No part to remove.';
+				GVL.iActivePanel := 0;
+				eActiveCmd := 0;
+				eState := E_PanelState.FAULT;
+			ELSE
+				GVL.iActivePanel := 1; // Lock panel
+				eState := E_PanelState.EXECUTE; // Jump to EXECUTE
+			END_IF
+		END_IF	
+				
+        
+    E_PanelState.STEPPING: // Stepping state: Move the robot step by step to the target shelf
+        IF iGlobalShelfNumber = iTargetShelf THEN // If the robot arrived at targeted shelf
+            tStepTimer(IN := FALSE);
+            sMessage := 'Please place or remove part';
+			GVL.iActivePanel := 0;
+            eState := E_PanelState.IDLE; // Return to idle state to await placemen and removal command
+        ELSE
+            tStepTimer(IN := TRUE); // Run the movement delay for stepping
+            
+            IF tStepTimer.Q THEN
+                tStepTimer(IN := FALSE); // Reset timer
+                
+                // Step towards target sequentially (wrapping around 42 to 1)
+                iGlobalShelfNumber := iGlobalShelfNumber + 1;
+                IF iGlobalShelfNumber > 42 THEN
+                    iGlobalShelfNumber := 1;
+                END_IF
+            END_IF
+        END_IF
+		
+	E_PanelState.EXECUTE:
+        IF eActiveCmd = 2 THEN // Place Part Execution
+			IF arrShelf[iGlobalShelfNumber] = '' THEN
+				// Scenario 1: Shelf empty -> Append to FIFO
+				IF GVL.iHistoryCount < 42 THEN
+					GVL.iHistoryCount := GVL.iHistoryCount + 1;
+					GVL.arrHistory[GVL.iHistoryCount] := iGlobalShelfNumber;
+				END_IF
+
+				arrShelf[iGlobalShelfNumber] := sPartID;
+				sMessage := CONCAT('Stored Part ID: ', sPartID);
+			ELSE
+				// Scenario 2: Shelf occupied -> Overwrite in place
+				sPartIDToUnload := arrShelf[iGlobalShelfNumber];
+				sReplaceMsg := CONCAT('Replaced ', sPartIDToUnload);
+				sReplaceMsg := CONCAT(sReplaceMsg, ' with new Part ID: ');
+				sMessage    := CONCAT(sReplaceMsg, sPartID);
+				arrShelf[iGlobalShelfNumber] := sPartID;
+			END_IF
+			sFaultMessage := '';
+
+		ELSIF eActiveCmd = 3 THEN // Remove Part Execution
+			sPartIDToUnload := arrShelf[iGlobalShelfNumber];
+			arrShelf[iGlobalShelfNumber] := ''; // Clear database cell
+
+			// Shift FIFO tracker array left
+			FOR i := 1 TO GVL.iHistoryCount BY 1 DO
+				IF GVL.arrHistory[i] = iGlobalShelfNumber THEN
+					FOR j := i TO 41 BY 1 DO
+						GVL.arrHistory[j] := GVL.arrHistory[j + 1];
+					END_FOR
+					GVL.arrHistory[42] := 0;
+					GVL.iHistoryCount := GVL.iHistoryCount - 1;
+					EXIT;
+				END_IF
+			END_FOR
+
+			sMessage := CONCAT('Removed ', sPartIDToUnload);
+		END_IF
+
+		eActiveCmd := 0; // Clear active command trigger
+		GVL.iActivePanel := 0; // Release lock on completion
+		eState := E_PanelState.IDLE; // Return to Idle	
+        
+    E_PanelState.FAULT: // FAULT reset state
+        // Handled by M_ResetError method
+END_CASE
+
+// Priority overrides
+
+// Master Global Reset
+IF GVL.bGlobalReset THEN
+    iGlobalShelfNumber := 1;
+    eState := E_PanelState.IDLE;
+    sMessage := '';
+    sFaultMessage := '';
+    tStepTimer(IN := FALSE);
+	eActiveCmd := 0;
+	GVL.iActivePanel := 0;
+END_IF
+
+// FAULT state.
+bFaultActive := (eState = E_PanelState.FAULT);
+
+]]></ST>
+    </Implementation>
+    <Method Name="M_ClearDisplay" Id="{2b4ae7ee-9995-49e3-9c0a-42ea7cc2af96}">
+      <Declaration><![CDATA[METHOD M_ClearDisplay : BOOL
+VAR_INPUT
+	bClearDisplay : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Clear status message
+IF bClearDisplay THEN
+	sMessage := '';
+	M_ClearDisplay := TRUE;
+ELSE
+    M_ClearDisplay := FALSE;	
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_GoToShelf" Id="{de70ab20-16a8-469f-b4e1-7bef53039a7d}">
+      <Declaration><![CDATA[METHOD M_GoToShelf : BOOL
+VAR_INPUT
+	bPushGoToShelf : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF eState = E_PanelState.IDLE THEN
+	    // Cmd A: Go To Shelf
+        IF bPushGoToShelf AND bButtonGoReleased THEN
+		bButtonGoReleased := FALSE;
+		eActiveCmd := 1; // Flag Go To Shelf command
+		eState := E_PanelState.VALIDATION; // Trigger validation
+		M_GoToShelf := TRUE;
+	ELSIF NOT bPushGoToShelf THEN
+		bButtonGoReleased := TRUE;
+		M_GoToShelf := FALSE;
+	END_IF
+ELSE
+	M_GoToShelf := FALSE;		
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_PlacePart" Id="{ce941d8f-4413-46f3-b89a-5140a82515f6}">
+      <Declaration><![CDATA[METHOD M_PlacePart : BOOL
+VAR_INPUT
+	bPushPlacePart : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF eState = E_PanelState.IDLE THEN
+	    // Cmd B: Place Part in current Shelf (inventory override)
+        IF bPushPlacePart AND bButtonPlaceReleased THEN
+		bButtonPlaceReleased := FALSE;
+		eActiveCmd := 2; // Flag Place Part command
+		eState := E_PanelState.VALIDATION; // Trigger validation
+		M_PlacePart := TRUE;
+	ELSIF NOT bPushPlacePart THEN
+		bButtonPlaceReleased := TRUE;
+		M_PlacePart := FALSE;
+	END_IF
+ELSE
+	M_PlacePart := FALSE;		
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_RemovePart" Id="{6caffeb0-74d7-4b73-ac86-d489674334a1}">
+      <Declaration><![CDATA[METHOD M_RemovePart : BOOL
+VAR_INPUT
+	bPushRemovePart : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF eState = E_PanelState.IDLE THEN
+	    // Cmd C: Remove Part from current Shelf
+        IF bPushRemovePart AND bButtonRemoveReleased THEN
+		bButtonRemoveReleased := FALSE;
+		eActiveCmd := 3; // Flag Remove Part command
+		eState := E_PanelState.VALIDATION; // Trigger validation
+		M_RemovePart := TRUE;
+	ELSIF NOT bPushRemovePart THEN
+		bButtonRemoveReleased := TRUE;
+		M_RemovePart := FALSE;
+	END_IF
+ELSE
+	M_RemovePart := FALSE;		
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="M_ResetError" Id="{45a2988c-0e22-4873-a57c-c50aa6f34a31}">
+      <Declaration><![CDATA[METHOD M_ResetError : BOOL
+VAR_INPUT
+	bResetError : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF (eState = E_PanelState.FAULT) THEN
+	IF bResetError THEN
+		sFaultMessage := '';
+		GVL.iActivePanel := 0;
+		eState := E_PanelState.IDLE;
+		M_ResetError := TRUE;
+	ELSE
+		M_ResetError := FALSE;
+	END_IF
+ELSE
+	M_ResetError := FALSE;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <LineIds Name="FB_StoreUnloadByShelfNumber">
+      <LineId Id="55" Count="8" />
+      <LineId Id="272" Count="1" />
+      <LineId Id="275" Count="2" />
+      <LineId Id="274" Count="0" />
+      <LineId Id="280" Count="0" />
+      <LineId Id="294" Count="0" />
+      <LineId Id="282" Count="11" />
+      <LineId Id="304" Count="0" />
+      <LineId Id="334" Count="1" />
+      <LineId Id="320" Count="13" />
+      <LineId Id="319" Count="0" />
+      <LineId Id="347" Count="1" />
+      <LineId Id="337" Count="9" />
+      <LineId Id="336" Count="0" />
+      <LineId Id="299" Count="0" />
+      <LineId Id="185" Count="19" />
+      <LineId Id="349" Count="1" />
+      <LineId Id="352" Count="40" />
+      <LineId Id="351" Count="0" />
+      <LineId Id="205" Count="1" />
+      <LineId Id="211" Count="11" />
+      <LineId Id="393" Count="0" />
+      <LineId Id="223" Count="1" />
+      <LineId Id="226" Count="3" />
+      <LineId Id="9" Count="0" />
+    </LineIds>
+    <LineIds Name="FB_StoreUnloadByShelfNumber.M_ClearDisplay">
+      <LineId Id="7" Count="3" />
+      <LineId Id="12" Count="1" />
+      <LineId Id="5" Count="0" />
+      <LineId Id="11" Count="0" />
+    </LineIds>
+    <LineIds Name="FB_StoreUnloadByShelfNumber.M_GoToShelf">
+      <LineId Id="5" Count="0" />
+      <LineId Id="9" Count="0" />
+      <LineId Id="43" Count="10" />
+      <LineId Id="8" Count="0" />
+    </LineIds>
+    <LineIds Name="FB_StoreUnloadByShelfNumber.M_PlacePart">
+      <LineId Id="5" Count="0" />
+      <LineId Id="9" Count="0" />
+      <LineId Id="71" Count="10" />
+      <LineId Id="8" Count="0" />
+    </LineIds>
+    <LineIds Name="FB_StoreUnloadByShelfNumber.M_RemovePart">
+      <LineId Id="5" Count="0" />
+      <LineId Id="9" Count="0" />
+      <LineId Id="54" Count="10" />
+      <LineId Id="8" Count="0" />
+    </LineIds>
+    <LineIds Name="FB_StoreUnloadByShelfNumber.M_ResetError">
+      <LineId Id="7" Count="10" />
+      <LineId Id="5" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>
