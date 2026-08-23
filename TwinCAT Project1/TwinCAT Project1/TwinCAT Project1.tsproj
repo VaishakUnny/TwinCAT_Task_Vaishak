@@ -10,7 +10,7 @@
 		</System>
 		<Plc>
 			<Project GUID="{92D49A1B-FCD1-498A-BD6D-B93A52383F07}" Name="ShelfManager" PrjFilePath="ShelfManager\ShelfManager.plcproj" TmcFilePath="ShelfManager\ShelfManager.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="ShelfManager\ShelfManager.tmc" TmcHash="{0C77953B-F30C-E66A-6D21-D24315BCD37A}">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="ShelfManager\ShelfManager.tmc" TmcHash="{027B7CD4-CFB6-5497-A7BF-DB8218732084}">
 					<Name>ShelfManager Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Contexts>

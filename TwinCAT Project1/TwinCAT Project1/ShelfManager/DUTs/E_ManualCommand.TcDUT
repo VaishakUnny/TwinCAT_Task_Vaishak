@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
+  <DUT Name="E_ManualCommand" Id="{605188cd-4cf2-4ec5-bff6-ea87f58d060d}">
+    <Declaration><![CDATA[(*!
+:summary: Command selectors for manual warehouse control panel operations.
+:description: Defines explicit command flags used by Control Panel 4 to trigger navigation, part placement, or part removal workflows.
+*)
+{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_ManualCommand :
+(
+	// No command active
+	NONE := 0,
+	// Move robot to target shelf
+    GO_TO_SHELF := 1,
+	// Place part in shelf
+    PLACE_PART := 2,
+	// Remove part from shelf
+    REMOVE_PART := 3 
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

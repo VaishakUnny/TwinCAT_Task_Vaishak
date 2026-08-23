@@ -1,39 +1,64 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
   <POU Name="FB_AutoUnloadPart" Id="{8e9f8187-85f3-46b2-b78a-957ebaa05858}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK FB_AutoUnloadPart
+    <Declaration><![CDATA[(*!
+:summary: Handles automatic retrieval and unloading of the oldest stored part (FIFO order).
+:description: Peeks at the head of the shared FIFO ring buffer, steps the warehouse robot visually to the target shelf, pops the item upon arrival, and updates system storage metrics.
+*)
+
+FUNCTION_BLOCK FB_AutoUnloadPart
 VAR_INPUT
+	// Master system reset trigger for robot position back to shelf 1
+    bGlobalReset : BOOL;
+	
+	// Pointers to central GVL buffer memory
+	// Pointer to GVL byte buffer array
+    pFifoMemory : POINTER TO BYTE;
+	// Byte size of GVL buffer array
+    cbFifoMemorySize : UDINT;
 END_VAR
 
 VAR_IN_OUT
-	// Reference to the GVL variables
-	{attribute 'TcEncoding' := 'UTF-8'}
-    arrShelf           : ARRAY[1..42] OF STRING[23];
+    // Reference to the GVL variables passed from MAIN
+	// Master warehouse shelf database
+    {attribute 'TcEncoding' := 'UTF-8'}
+    arrShelf : ARRAY[1..42] OF STRING[23];
+	// Current global robot position (1-42)
     iGlobalShelfNumber : INT;
+	// Count of active occupied shelves
+    iHistoryCount : INT;
+	// Active panel interlock flag (0: Free, 1: Locked)
+    iActivePanel : INT;
 	
+	// Reference to central FIFO memory manager
+	fbFifoBuffer : FB_MemRingBuffer;
 END_VAR
 
 VAR_OUTPUT
-	// displays on Control panel 2 VISU
-	{attribute 'TcEncoding' := 'UTF-8'}
-	sRemovedPartID   : STRING;
-	{attribute 'TcEncoding' := 'UTF-8'}
-    sMessage         : STRING;
-    bFaultActive     : BOOL;
+    // displays on Control panel 2 VISU
+	// Displays removed part ID information on VISU Control Panel 2
+    {attribute 'TcEncoding' := 'UTF-8'}
+    sRemovedPartID : STRING;
 	
+	// Status/Success output message for VISU display
+    {attribute 'TcEncoding' := 'UTF-8'}
+    sMessage : STRING;
+	// Active fault flag driving VISU alarm indicator
+    bFaultActive : BOOL;
 END_VAR
 
 VAR
-	eState : E_PanelState := E_PanelState.IDLE; // State machine step
-    bButtonReleased  : BOOL := TRUE; // flag for momentary push button (gatekeeper)
-    tStepTimer       : TON; // Steps the robot visually at 300ms intervals
-    iTargetShelf     : INT := 0; // The oldest shelf index to navigate to (FIFO)
-    i : INT; // Shift loop variabl
-	
-END_VAR
-]]></Declaration>
+	// Internal state machine position
+    eState : E_PanelState := E_PanelState.IDLE;
+	// Gatekeeper flag for momentary push button
+    bButtonReleased : BOOL := TRUE;
+	// Stepping timer for 300ms visual movement intervals
+    tStepTimer : TON;
+	// Target shelf index retrieved from FIFO head
+    iTargetShelf : INT := 0;
+END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[// Control Panel : Auto Unloader
+      <ST><![CDATA[// Control Panel 2 : Auto Unloader Implementation
 
 // Configure the stepping timer (300ms per step)
 tStepTimer(PT := T#300MS);
@@ -44,18 +69,18 @@ CASE eState OF
         // Handled directly by M_RemovePart() method
         
     E_PanelState.STEPPING: // Stepping state: Visually move the robot step by step to target shelf
-        IF iGlobalShelfNumber = iTargetShelf THEN // If the robot arrived at the target shelf
+        IF (iGlobalShelfNumber = iTargetShelf) THEN // If the robot arrived at the target shelf
             tStepTimer(IN := FALSE); // Reset the timer for search
             eState := E_PanelState.EXECUTE;
         ELSE
             tStepTimer(IN := TRUE); // Run the movement delay during stepping
             
-            IF tStepTimer.Q THEN
+            IF (tStepTimer.Q) THEN
                 tStepTimer(IN := FALSE); // Reset timer
                 
                 // Move robot step by step towards the target for search (sequential move)
-                iGlobalShelfNumber := iGlobalShelfNumber + 1;
-                IF iGlobalShelfNumber > 42 THEN
+                iGlobalShelfNumber := (iGlobalShelfNumber + 1);
+                IF (iGlobalShelfNumber > 42) THEN
                     iGlobalShelfNumber := 1;
                 END_IF
             END_IF
@@ -65,50 +90,58 @@ CASE eState OF
         sRemovedPartID := CONCAT('Removed Part ID:', arrShelf[iTargetShelf]);
         arrShelf[iTargetShelf] := ''; // Clear database cell
         
-        // Clear the FIFO record by shifting FIFO Queue left:  [2.....42] moves to [1....41]
-        FOR i := 1 TO 41 BY 1 DO
-            GVL.arrHistory[i] := GVL.arrHistory[i + 1];
-        END_FOR
-        GVL.arrHistory[42] := 0; // Clear the last slot
+        // NEW FIFO: Pop oldest shelf index from FB_MemRingBuffer
+        fbFifoBuffer.pRead := ADR(iTargetShelf);
+        fbFifoBuffer.cbRead := SIZEOF(iTargetShelf);
+        fbFifoBuffer.pBuffer := pFifoMemory;
+        fbFifoBuffer.cbBuffer := cbFifoMemorySize;
         
-        // Decrement the history count
-        IF GVL.iHistoryCount > 0 THEN
-            GVL.iHistoryCount := GVL.iHistoryCount - 1;
+        fbFifoBuffer.A_RemoveHead(); // Execute pop action
+        
+        IF (fbFifoBuffer.bOk) THEN
+            // Sync remaining count for HMI space bar
+            iHistoryCount := UDINT_TO_INT(fbFifoBuffer.nCount);
+        ELSE
+            iHistoryCount := 0;
         END_IF
         
-		GVL.iActivePanel := 0; // Release lock back to 0 on completion
+        iActivePanel := 0; // Release lock back to 0 on completion
         eState := E_PanelState.IDLE; // Return to Idle
         
     E_PanelState.FAULT: // FAULT reset state
-        //Handled directly by M_ResetError() method
+        // Handled directly by M_ResetError() method
+		ELSE
+			eState := E_PanelState.IDLE;
 END_CASE
-
 
 // Priority overrides
 
-
 // Master Global Reset
-IF GVL.bGlobalReset THEN
+IF (bGlobalReset) THEN
     iGlobalShelfNumber := 1;
     eState := E_PanelState.IDLE;
     sMessage := '';
-	sRemovedPartID := '';
+    sRemovedPartID := '';
     tStepTimer(IN := FALSE);
-	GVL.iActivePanel := 0; // Release lock on global reset
+    iActivePanel := 0; // Release lock on global reset
 END_IF
 
 // FAULT STATE.
-bFaultActive := (eState = E_PanelState.FAULT);
-]]></ST>
+bFaultActive := ((eState = E_PanelState.FAULT));]]></ST>
     </Implementation>
     <Method Name="M_ClearDisplay" Id="{f47a7174-e430-437f-a853-248f484c73e6}">
-      <Declaration><![CDATA[METHOD M_ClearDisplay : BOOL
+      <Declaration><![CDATA[(*!
+:summary: Clears output text displays and status messages for Control Panel 2.
+:description: Resets display message strings back to empty state upon user trigger.
+*)
+METHOD M_ClearDisplay : BOOL
 VAR_INPUT
+	// Input push button command to clear messages
 	bClearDisplay : BOOL;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF bClearDisplay THEN
+        <ST><![CDATA[IF (bClearDisplay) THEN
 	sRemovedPartID := '';
 	M_ClearDisplay := TRUE;
 ELSE
@@ -117,70 +150,96 @@ END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="M_RemovePart" Id="{12249f8e-a6aa-4ace-aabd-b620031122f1}">
-      <Declaration><![CDATA[METHOD M_RemovePart : BOOL
+      <Declaration><![CDATA[(*!
+:summary: Triggers the automatic removal of the oldest stored part.
+:description: Peeks at the head of the ring buffer and initiates state machine stepping toward the target shelf.
+*)
+METHOD M_RemovePart : BOOL
 VAR_INPUT
+	// Input push button command to remove oldest part
 	bPushRemovePart : BOOL;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF eState = E_PanelState.IDLE THEN
-	IF bPushRemovePart AND bButtonReleased THEN
-            bButtonReleased := FALSE;
-			
-			// Check if any panel is currently active
-			IF GVL.iActivePanel = 1 THEN
-				sRemovedPartID := 'Another Control Panel is Active';
-				tStepTimer(IN := FALSE);
-				eState := E_PanelState.IDLE; // Block execution and remain Idle
-				M_RemovePart := FALSE;
-			ELSIF GVL.iHistoryCount = 0 THEN
-                sMessage := 'Warehouse is empty! Cannot remove part.';
-                eState := E_PanelState.FAULT; // Jump straight to Fault State
-				M_RemovePart := FALSE;
-            ELSE
-				GVL.iActivePanel := 1;
-                // Grab the oldest shelf index from the front (FIFO queue).
-                iTargetShelf := GVL.arrHistory[1];
-                tStepTimer(IN := FALSE);
-                eState := E_PanelState.STEPPING; // Transition to visual stepping	
-				M_RemovePart := TRUE;
-			END_IF
+        <ST><![CDATA[IF (eState = E_PanelState.IDLE) THEN
+    IF (bPushRemovePart AND bButtonReleased) THEN
+        bButtonReleased := FALSE;
             
-        ELSIF NOT bPushRemovePart THEN
-            bButtonReleased := TRUE; // Set back to true once button is physically released
-			M_RemovePart := FALSE;
+        // Check if any panel is currently active
+        IF (iActivePanel = 1) THEN
+            sRemovedPartID := 'Another Control Panel is Active';
+            tStepTimer(IN := FALSE);
+            eState := E_PanelState.IDLE; // Block execution and remain Idle
+            M_RemovePart := FALSE;
+        ELSIF (fbFifoBuffer.nCount = 0) THEN
+            sMessage := 'Warehouse is empty! Cannot remove part.';
+            eState := E_PanelState.FAULT; // Jump straight to Fault State
+            M_RemovePart := FALSE;
+        ELSE
+            // Peek at the oldest shelf index at head of FIFO without removing it yet
+            fbFifoBuffer.pRead := ADR(iTargetShelf);
+            fbFifoBuffer.cbRead := SIZEOF(iTargetShelf);
+            fbFifoBuffer.pBuffer := pFifoMemory;
+            fbFifoBuffer.cbBuffer := cbFifoMemorySize;
+            
+            fbFifoBuffer.A_GetHead(); // Action: Peek head element into iTargetShelf
+            
+            IF (fbFifoBuffer.bOk) THEN
+                iActivePanel := 1;
+                tStepTimer(IN := FALSE);
+                eState := E_PanelState.STEPPING; // Transition to visual stepping    
+                M_RemovePart := TRUE;
+			    // NOTE: Under normal operation, nCount = 0 above prevents reaching here empty.	
+			    // This bOk check acts purely as a safety fallback for memory/pointer integrity (e.g., if a null memory pointer was passed from MAIN).
+            ELSE  
+                sMessage := 'FIFO Buffer Read Error!';
+                eState := E_PanelState.FAULT;
+                M_RemovePart := FALSE;
+            END_IF
         END_IF
+            
+    ELSIF (NOT bPushRemovePart) THEN
+        bButtonReleased := TRUE; // Set back to true once button is physically released
+        M_RemovePart := FALSE;
+    END_IF
 ELSE
-    M_RemovePart := FALSE;		
+    M_RemovePart := FALSE;        
 END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="M_ResetError" Id="{65051924-4774-4dc8-b71e-0208b98d1c1b}">
-      <Declaration><![CDATA[METHOD M_ResetError : BOOL
+      <Declaration><![CDATA[(*!
+:summary: Resets active fault state and clears fault output messages for Control Panel 2.
+:description: Transitions panel state from FAULT back to IDLE upon user reset command.
+*)
+METHOD M_ResetError : BOOL
 VAR_INPUT
+	// Input push button command to reset fault state
 	 bResetError : BOOL;
 END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF (eState = E_PanelState.FAULT) THEN
-	IF bResetError THEN
-            sMessage := ''; // Clear FAULT message
-			GVL.iActivePanel := 0; // Release the lock on error reset
-            eState := E_PanelState.IDLE; // Reset state machine to idle.
-			M_ResetError := TRUE;
-	ELSE
-            M_ResetError := FALSE;		
-        END_IF
+    IF (bResetError) THEN
+        sMessage := ''; // Clear FAULT message
+        iActivePanel := 0; // Release the lock on error reset
+        eState := E_PanelState.IDLE; // Reset state machine to idle.
+        M_ResetError := TRUE;
+    ELSE
+        M_ResetError := FALSE;        
+    END_IF
 ELSE
-    M_ResetError := FALSE;		
+    M_ResetError := FALSE;        
 END_IF]]></ST>
       </Implementation>
     </Method>
     <LineIds Name="FB_AutoUnloadPart">
-      <LineId Id="44" Count="7" />
-      <LineId Id="78" Count="38" />
-      <LineId Id="121" Count="15" />
-      <LineId Id="138" Count="2" />
+      <LineId Id="44" Count="1" />
+      <LineId Id="200" Count="30" />
+      <LineId Id="297" Count="11" />
+      <LineId Id="239" Count="6" />
+      <LineId Id="365" Count="1" />
+      <LineId Id="246" Count="14" />
       <LineId Id="9" Count="0" />
     </LineIds>
     <LineIds Name="FB_AutoUnloadPart.M_ClearDisplay">
@@ -190,25 +249,13 @@ END_IF]]></ST>
       <LineId Id="8" Count="0" />
     </LineIds>
     <LineIds Name="FB_AutoUnloadPart.M_RemovePart">
-      <LineId Id="5" Count="0" />
-      <LineId Id="9" Count="7" />
-      <LineId Id="30" Count="0" />
-      <LineId Id="17" Count="2" />
-      <LineId Id="31" Count="0" />
-      <LineId Id="20" Count="5" />
-      <LineId Id="32" Count="0" />
-      <LineId Id="26" Count="3" />
-      <LineId Id="33" Count="0" />
-      <LineId Id="7" Count="0" />
-      <LineId Id="34" Count="1" />
+      <LineId Id="73" Count="27" />
+      <LineId Id="114" Count="1" />
+      <LineId Id="101" Count="12" />
       <LineId Id="8" Count="0" />
     </LineIds>
     <LineIds Name="FB_AutoUnloadPart.M_ResetError">
-      <LineId Id="5" Count="0" />
-      <LineId Id="9" Count="4" />
-      <LineId Id="16" Count="1" />
-      <LineId Id="7" Count="0" />
-      <LineId Id="14" Count="1" />
+      <LineId Id="22" Count="10" />
       <LineId Id="8" Count="0" />
     </LineIds>
   </POU>

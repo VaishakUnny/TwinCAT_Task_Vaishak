@@ -5,7 +5,7 @@
       <Data>
         <o xml:space="preserve" t="VisualObject">
           <n n="LastVisuLanguageModelEntry" />
-          <v n="UniqueIdGenerator">"3"</v>
+          <v n="UniqueIdGenerator">"5"</v>
           <o n="VisualElemList" t="VisualElemList">
             <l n="VisualElementList" t="VisualElemCollection" cet="GenericVisualElem">
               <o>
@@ -34766,7 +34766,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[1]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[1]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -34825,7 +34825,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[1]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[1]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -35052,7 +35052,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[1]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[1]"</v>
                     </o>
                   </l>
                 </o>
@@ -35150,7 +35150,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[2]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[2]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -35209,7 +35209,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[2]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[2]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -35436,7 +35436,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[2]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[2]"</v>
                     </o>
                   </l>
                 </o>
@@ -35534,7 +35534,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[3]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[3]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -35593,7 +35593,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[3]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[3]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -35820,7 +35820,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[3]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[3]"</v>
                     </o>
                   </l>
                 </o>
@@ -35918,7 +35918,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[4]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[4]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -35977,7 +35977,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[4]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[4]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -36204,7 +36204,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[4]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[4]"</v>
                     </o>
                   </l>
                 </o>
@@ -36302,7 +36302,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[5]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[5]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -36361,7 +36361,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[5]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[5]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -36588,7 +36588,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[5]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[5]"</v>
                     </o>
                   </l>
                 </o>
@@ -36686,7 +36686,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[6]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[6]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -36745,7 +36745,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[6]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[6]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -36972,7 +36972,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[6]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[6]"</v>
                     </o>
                   </l>
                 </o>
@@ -37070,7 +37070,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[7]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[7]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -37129,7 +37129,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[7]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[7]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -37356,7 +37356,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[7]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[7]"</v>
                     </o>
                   </l>
                 </o>
@@ -37454,7 +37454,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[8]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[8]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -37513,7 +37513,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[8]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[8]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -37740,7 +37740,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[8]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[8]"</v>
                     </o>
                   </l>
                 </o>
@@ -37838,7 +37838,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[9]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[9]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -37897,7 +37897,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[9]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[9]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -38124,7 +38124,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[9]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[9]"</v>
                     </o>
                   </l>
                 </o>
@@ -38222,7 +38222,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[10]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[10]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -38281,7 +38281,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[10]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[10]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -38508,7 +38508,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[10]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[10]"</v>
                     </o>
                   </l>
                 </o>
@@ -38606,7 +38606,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[11]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[11]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -38665,7 +38665,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[11]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[11]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -38892,7 +38892,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[11]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[11]"</v>
                     </o>
                   </l>
                 </o>
@@ -38990,7 +38990,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[12]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[12]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -39049,7 +39049,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[12]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[12]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -39276,7 +39276,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[12]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[12]"</v>
                     </o>
                   </l>
                 </o>
@@ -39374,7 +39374,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[13]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[13]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -39433,7 +39433,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[13]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[13]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -39660,7 +39660,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[13]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[13]"</v>
                     </o>
                   </l>
                 </o>
@@ -39758,7 +39758,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[14]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[14]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -39817,7 +39817,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[14]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[14]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -40044,7 +40044,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[14]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[14]"</v>
                     </o>
                   </l>
                 </o>
@@ -40142,7 +40142,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[15]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[15]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -40201,7 +40201,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[15]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[15]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -40428,7 +40428,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[15]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[15]"</v>
                     </o>
                   </l>
                 </o>
@@ -40526,7 +40526,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[16]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[16]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -40585,7 +40585,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[16]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[16]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -40812,7 +40812,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[16]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[16]"</v>
                     </o>
                   </l>
                 </o>
@@ -40910,7 +40910,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[17]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[17]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -40969,7 +40969,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[17]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[17]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -41196,7 +41196,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[17]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[17]"</v>
                     </o>
                   </l>
                 </o>
@@ -41294,7 +41294,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[18]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[18]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -41353,7 +41353,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[18]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[18]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -41580,7 +41580,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[18]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[18]"</v>
                     </o>
                   </l>
                 </o>
@@ -41678,7 +41678,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[19]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[19]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -41737,7 +41737,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[19]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[19]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -41964,7 +41964,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[19]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[19]"</v>
                     </o>
                   </l>
                 </o>
@@ -42062,7 +42062,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[20]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[20]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -42121,7 +42121,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[20]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[20]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -42348,7 +42348,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[20]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[20]"</v>
                     </o>
                   </l>
                 </o>
@@ -42446,7 +42446,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[21]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[21]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -42505,7 +42505,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[21]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[21]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -42732,7 +42732,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[21]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[21]"</v>
                     </o>
                   </l>
                 </o>
@@ -42830,7 +42830,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[22]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[22]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -42889,7 +42889,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[22]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[22]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -43116,7 +43116,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[22]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[22]"</v>
                     </o>
                   </l>
                 </o>
@@ -43214,7 +43214,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[23]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[23]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -43273,7 +43273,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[23]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[23]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -43500,7 +43500,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[23]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[23]"</v>
                     </o>
                   </l>
                 </o>
@@ -43598,7 +43598,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[24]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[24]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -43657,7 +43657,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[24]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[24]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -43884,7 +43884,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[24]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[24]"</v>
                     </o>
                   </l>
                 </o>
@@ -43982,7 +43982,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[25]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[25]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -44041,7 +44041,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[25]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[25]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -44268,7 +44268,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[25]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[25]"</v>
                     </o>
                   </l>
                 </o>
@@ -44366,7 +44366,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[26]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[26]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -44425,7 +44425,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[26]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[26]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -44652,7 +44652,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[26]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[26]"</v>
                     </o>
                   </l>
                 </o>
@@ -44750,7 +44750,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[27]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[27]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -44809,7 +44809,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[27]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[27]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -45036,7 +45036,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[27]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[27]"</v>
                     </o>
                   </l>
                 </o>
@@ -45134,7 +45134,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[28]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[28]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -45193,7 +45193,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[28]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[28]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -45420,7 +45420,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[28]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[28]"</v>
                     </o>
                   </l>
                 </o>
@@ -45518,7 +45518,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[29]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[29]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -45577,7 +45577,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[29]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[29]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -45804,7 +45804,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[29]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[29]"</v>
                     </o>
                   </l>
                 </o>
@@ -45902,7 +45902,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[30]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[30]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -45961,7 +45961,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[30]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[30]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -46188,7 +46188,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[30]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[30]"</v>
                     </o>
                   </l>
                 </o>
@@ -46286,7 +46286,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[31]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[31]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -46345,7 +46345,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[31]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[31]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -46572,7 +46572,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[31]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[31]"</v>
                     </o>
                   </l>
                 </o>
@@ -46670,7 +46670,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[32]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[32]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -46729,7 +46729,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[32]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[32]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -46956,7 +46956,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[32]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[32]"</v>
                     </o>
                   </l>
                 </o>
@@ -47054,7 +47054,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[33]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[33]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -47113,7 +47113,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[33]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[33]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -47340,7 +47340,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[33]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[33]"</v>
                     </o>
                   </l>
                 </o>
@@ -47438,7 +47438,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[34]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[34]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -47497,7 +47497,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[34]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[34]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -47724,7 +47724,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[34]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[34]"</v>
                     </o>
                   </l>
                 </o>
@@ -47822,7 +47822,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[35]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[35]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -47881,7 +47881,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[35]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[35]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -48108,7 +48108,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[35]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[35]"</v>
                     </o>
                   </l>
                 </o>
@@ -48206,7 +48206,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[36]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[36]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -48265,7 +48265,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[36]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[36]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -48492,7 +48492,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[36]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[36]"</v>
                     </o>
                   </l>
                 </o>
@@ -48590,7 +48590,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[37]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[37]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -48649,7 +48649,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[37]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[37]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -48876,7 +48876,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[37]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[37]"</v>
                     </o>
                   </l>
                 </o>
@@ -48974,7 +48974,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[38]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[38]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -49033,7 +49033,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[38]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[38]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -49260,7 +49260,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[38]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[38]"</v>
                     </o>
                   </l>
                 </o>
@@ -49358,7 +49358,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[39]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[39]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -49417,7 +49417,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[39]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[39]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -49644,7 +49644,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[39]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[39]"</v>
                     </o>
                   </l>
                 </o>
@@ -49742,7 +49742,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[40]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[40]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -49801,7 +49801,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[40]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[40]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -50028,7 +50028,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[40]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[40]"</v>
                     </o>
                   </l>
                 </o>
@@ -50126,7 +50126,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[41]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[41]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -50185,7 +50185,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[41]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[41]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -50412,7 +50412,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[41]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[41]"</v>
                     </o>
                   </l>
                 </o>
@@ -50510,7 +50510,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[42]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[42]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -50569,7 +50569,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.arrShelf[42]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelf[42]"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -50796,7 +50796,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.arrShelfLights[42]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfLights[42]"</v>
                     </o>
                   </l>
                 </o>
@@ -51082,7 +51082,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.iGlobalShelfNumber"</v>
+                      <v n="Value">"GVL_Warehouse.iGlobalShelfNumber"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -52507,7 +52507,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.bGlobalReset"</v>
+                      <v n="Value">"GVL_Warehouse.bGlobalReset"</v>
                     </o>
                   </l>
                 </o>
@@ -70132,7 +70132,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.iGlobalShelfNumber"</v>
+                      <v n="Value">"GVL_Warehouse.iGlobalShelfNumber"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -71428,7 +71428,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.bGlobalReset"</v>
+                      <v n="Value">"GVL_Warehouse.bGlobalReset"</v>
                     </o>
                   </l>
                 </o>
@@ -89284,7 +89284,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.iGlobalShelfNumber"</v>
+                      <v n="Value">"GVL_Warehouse.iGlobalShelfNumber"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -90580,7 +90580,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.bGlobalReset"</v>
+                      <v n="Value">"GVL_Warehouse.bGlobalReset"</v>
                     </o>
                   </l>
                 </o>
@@ -134237,7 +134237,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.iGlobalShelfNumber"</v>
+                      <v n="Value">"GVL_Warehouse.iGlobalShelfNumber"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -135533,7 +135533,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"GVL.bGlobalReset"</v>
+                      <v n="Value">"GVL_Warehouse.bGlobalReset"</v>
                     </o>
                   </l>
                 </o>
@@ -145352,174 +145352,6 @@ CHECKED_OMIT</v>
                 <o n="VisualElemMemberList" t="VisualElemMemberList">
                   <l n="VisualElemMemberList" t="VisualElemMemberCollection" cet="VisualElemMember">
                     <o>
-                      <v n="Id">571893170L</v>
-                      <v n="Value">""</v>
-                    </o>
-                    <o>
-                      <v n="Id">494569607L</v>
-                      <l n="Value" t="ArrayList" cet="NamedStyleColor">
-                        <o>
-                          <v n="Color">-2830136</v>
-                          <v n="CanonicalName">"Element-Frame-Color"</v>
-                        </o>
-                      </l>
-                    </o>
-                    <o>
-                      <v n="Id">2812299069L</v>
-                      <l n="Value" t="ArrayList" cet="NamedStyleColor">
-                        <o>
-                          <v n="Color">-1</v>
-                          <v n="CanonicalName">"Element-Fill-Color"</v>
-                        </o>
-                      </l>
-                    </o>
-                    <o>
-                      <v n="Id">135947015L</v>
-                      <l n="Value" t="ArrayList" cet="NamedStyleColor">
-                        <o>
-                          <v n="Color">-1</v>
-                          <v n="CanonicalName">"Element-Fill-Color"</v>
-                        </o>
-                      </l>
-                    </o>
-                    <o>
-                      <v n="Id">493260384L</v>
-                      <l n="Value" t="ArrayList" cet="NamedStyleColor">
-                        <o>
-                          <v n="Color">-1</v>
-                          <v n="CanonicalName">"White"</v>
-                        </o>
-                      </l>
-                    </o>
-                    <o>
-                      <v n="Id">2340015797L</v>
-                      <v n="Value">"HCENTER"</v>
-                    </o>
-                    <o>
-                      <v n="Id">2565699834L</v>
-                      <v n="Value">"VCENTER"</v>
-                    </o>
-                    <o>
-                      <v n="Id">4134387352L</v>
-                      <v n="Value">"NONE"</v>
-                    </o>
-                    <o>
-                      <v n="Id">1603690730L</v>
-                      <v n="Value">"Arial"</v>
-                    </o>
-                    <o>
-                      <v n="Id">4253639993L</v>
-                      <v n="Value" t="Int16">12</v>
-                    </o>
-                    <o>
-                      <v n="Id">2729990903L</v>
-                      <v n="Value">0U</v>
-                    </o>
-                    <o>
-                      <v n="Id">1213979116L</v>
-                      <v n="Value">0U</v>
-                    </o>
-                    <o>
-                      <v n="Id">3488306084L</v>
-                      <v n="Value">4278190080U</v>
-                    </o>
-                    <o>
-                      <v n="Id">1999528970L</v>
-                      <v n="Value">""</v>
-                    </o>
-                    <o>
-                      <v n="Id">3719097617L</v>
-                      <v n="Value">0</v>
-                    </o>
-                    <o>
-                      <v n="Id">1649127785L</v>
-                      <v n="Value">2940</v>
-                    </o>
-                    <o>
-                      <v n="Id">357335551L</v>
-                      <v n="Value">130</v>
-                    </o>
-                    <o>
-                      <v n="Id">2422045748L</v>
-                      <v n="Value">150</v>
-                    </o>
-                    <o>
-                      <v n="Id">2134141914L</v>
-                      <v n="Value">91</v>
-                    </o>
-                    <o>
-                      <v n="Id">3729828405L</v>
-                      <l n="Value" t="ArrayList" cet="NamedStyleFont">
-                        <o>
-                          <v n="FontStyle">0</v>
-                          <v n="AdditionalFontStyle" t="UInt16">0</v>
-                          <v n="ExplicitColor">-16777216</v>
-                          <v n="CanonicalName">"Font-Standard"</v>
-                          <v n="FontName">"Arial"</v>
-                          <v n="FontSize">12</v>
-                          <v n="ScriptIdentification">0</v>
-                          <v n="DoubleFontSize" t="Double">0</v>
-                          <o n="NamedColor" t="NamedStyleColor">
-                            <v n="Color">-16777216</v>
-                            <v n="CanonicalName">"Font-Default-Color"</v>
-                          </o>
-                        </o>
-                      </l>
-                    </o>
-                    <o>
-                      <v n="Id">1337389588L</v>
-                      <v n="Value">"FROM_STYLE"</v>
-                    </o>
-                    <o>
-                      <v n="Id">2678395525L</v>
-                      <v n="Value">1U</v>
-                    </o>
-                    <o>
-                      <v n="Id">390574330L</v>
-                      <v n="Value">"%s"</v>
-                    </o>
-                    <o>
-                      <v n="Id">2597686782L</v>
-                      <v n="Value">false</v>
-                    </o>
-                    <o>
-                      <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.iTOTAL_SHELVES"</v>
-                    </o>
-                    <o>
-                      <v n="Id">2073431371L</v>
-                      <o n="Value" t="FontSizeObject">
-                        <v n="Expression">"48"</v>
-                        <v n="Unit">"pt"</v>
-                      </o>
-                    </o>
-                    <o>
-                      <v n="Id">823443203L</v>
-                      <v n="Value">"43"</v>
-                    </o>
-                  </l>
-                </o>
-                <v n="VisualElementName">"Textfield"</v>
-                <v n="VisualElementTypeName">"VisuFbElemTextfield"</v>
-                <v n="VisualElementIsRectangle">true</v>
-                <v n="VisualElementIdentifier">"GenElemInst_617"</v>
-                <n n="VisualElementOfflinePaintCommands" />
-                <n n="VisualElementFrameInformation" />
-                <d n="VisualElementInputActions" t="Hashtable" />
-                <v n="VisualElementIdentification">{e52cad67-31b2-4120-8cfc-5518631c61e9}</v>
-                <v n="VisualElementOwningObjectGuid">{fb383475-377b-47ef-ae18-25ac8312e701}</v>
-                <a n="LMGuids" et="Guid" />
-                <d n="SubElements" t="Hashtable" />
-                <v n="VisualElementId">609</v>
-                <l n="UserManagementAccessRights" t="ArrayList" />
-              </o>
-              <o>
-                <a n="ConfiguredComplexInputs" et="ComplexInput" />
-                <l n="Elements" t="ArrayList" />
-                <n n="VisualElementDescription" />
-                <o n="VisualElemMemberList" t="VisualElemMemberList">
-                  <l n="VisualElemMemberList" t="VisualElemMemberCollection" cet="VisualElemMember">
-                    <o>
                       <v n="Id">2340015797L</v>
                       <v n="Value">"HCENTER"</v>
                     </o>
@@ -145722,7 +145554,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[7]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[7]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -145781,7 +145613,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.iOccupiedShelves"</v>
+                      <v n="Value">"GVL_Warehouse.iOccupiedShelves"</v>
                     </o>
                     <o>
                       <v n="Id">2073431371L</v>
@@ -146019,7 +145851,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrShelfOccupied[7]"</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[7]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -146078,7 +145910,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"GVL.iEmptyShelves"</v>
+                      <v n="Value">"GVL_Warehouse.iEmptyShelves"</v>
                     </o>
                     <o>
                       <v n="Id">2073431371L</v>
@@ -146316,7 +146148,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[11]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[11]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -146477,7 +146309,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[12]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[12]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -146638,7 +146470,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[13]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[13]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -146799,7 +146631,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[14]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[14]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -146960,7 +146792,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[15]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[15]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -147121,7 +146953,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[16]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[16]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -147282,7 +147114,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[17]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[17]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -147443,7 +147275,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[18]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[18]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -147604,7 +147436,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[19]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[19]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -147765,7 +147597,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[10]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[10]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -147926,7 +147758,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[9]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[9]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -148087,7 +147919,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[8]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[8]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -148248,7 +148080,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[7]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[7]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -148409,7 +148241,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[6]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[6]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -148570,7 +148402,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[5]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[5]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -148731,7 +148563,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[4]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[4]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -148892,7 +148724,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[3]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[3]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -149053,7 +148885,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[2]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[2]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -149214,7 +149046,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[1]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[1]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -149375,7 +149207,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[21]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[21]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -149536,7 +149368,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[22]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[22]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -149697,7 +149529,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[23]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[23]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -149858,7 +149690,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[24]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[24]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -150019,7 +149851,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[25]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[25]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -150180,7 +150012,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[26]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[26]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -150341,7 +150173,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[27]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[27]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -150502,7 +150334,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[28]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[28]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -150663,7 +150495,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[29]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[29]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -150824,7 +150656,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[30]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[30]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -150985,7 +150817,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[31]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[31]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -151146,7 +150978,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[32]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[32]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -151307,7 +151139,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[33]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[33]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -151468,7 +151300,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[34]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[34]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -151629,7 +151461,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[35]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[35]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -151790,7 +151622,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[36]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[36]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -151951,7 +151783,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[37]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[37]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -152112,7 +151944,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[38]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[38]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -152273,7 +152105,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[39]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[39]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -152434,7 +152266,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[40]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[40]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -152595,7 +152427,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[41]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[41]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -152756,7 +152588,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[42]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[42]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -152917,7 +152749,7 @@ CHECKED_OMIT</v>
                     </o>
                     <o>
                       <v n="Id">1999528970L</v>
-                      <v n="Value">"GVL.arrBarSegments[20]"</v>
+                      <v n="Value">"GVL_Warehouse.arrBarSegments[20]"</v>
                     </o>
                     <o>
                       <v n="Id">3719097617L</v>
@@ -153825,6 +153657,174 @@ CHECKED_OMIT</v>
                 <v n="VisualElementId">914</v>
                 <l n="UserManagementAccessRights" t="ArrayList" />
               </o>
+              <o>
+                <a n="ConfiguredComplexInputs" et="ComplexInput" />
+                <l n="Elements" t="ArrayList" />
+                <n n="VisualElementDescription" />
+                <o n="VisualElemMemberList" t="VisualElemMemberList">
+                  <l n="VisualElemMemberList" t="VisualElemMemberCollection" cet="VisualElemMember">
+                    <o>
+                      <v n="Id">571893170L</v>
+                      <v n="Value">""</v>
+                    </o>
+                    <o>
+                      <v n="Id">494569607L</v>
+                      <l n="Value" t="ArrayList" cet="NamedStyleColor">
+                        <o>
+                          <v n="Color">-2830136</v>
+                          <v n="CanonicalName">"Element-Frame-Color"</v>
+                        </o>
+                      </l>
+                    </o>
+                    <o>
+                      <v n="Id">2812299069L</v>
+                      <l n="Value" t="ArrayList" cet="NamedStyleColor">
+                        <o>
+                          <v n="Color">-1</v>
+                          <v n="CanonicalName">"Element-Fill-Color"</v>
+                        </o>
+                      </l>
+                    </o>
+                    <o>
+                      <v n="Id">135947015L</v>
+                      <l n="Value" t="ArrayList" cet="NamedStyleColor">
+                        <o>
+                          <v n="Color">-1</v>
+                          <v n="CanonicalName">"Element-Fill-Color"</v>
+                        </o>
+                      </l>
+                    </o>
+                    <o>
+                      <v n="Id">493260384L</v>
+                      <l n="Value" t="ArrayList" cet="NamedStyleColor">
+                        <o>
+                          <v n="Color">-1</v>
+                          <v n="CanonicalName">"White"</v>
+                        </o>
+                      </l>
+                    </o>
+                    <o>
+                      <v n="Id">2340015797L</v>
+                      <v n="Value">"HCENTER"</v>
+                    </o>
+                    <o>
+                      <v n="Id">2565699834L</v>
+                      <v n="Value">"VCENTER"</v>
+                    </o>
+                    <o>
+                      <v n="Id">4134387352L</v>
+                      <v n="Value">"NONE"</v>
+                    </o>
+                    <o>
+                      <v n="Id">1603690730L</v>
+                      <v n="Value">"Arial"</v>
+                    </o>
+                    <o>
+                      <v n="Id">4253639993L</v>
+                      <v n="Value" t="Int16">12</v>
+                    </o>
+                    <o>
+                      <v n="Id">2729990903L</v>
+                      <v n="Value">0U</v>
+                    </o>
+                    <o>
+                      <v n="Id">1213979116L</v>
+                      <v n="Value">0U</v>
+                    </o>
+                    <o>
+                      <v n="Id">3488306084L</v>
+                      <v n="Value">4278190080U</v>
+                    </o>
+                    <o>
+                      <v n="Id">1999528970L</v>
+                      <v n="Value">"GVL_Warehouse.arrShelfOccupied[7]"</v>
+                    </o>
+                    <o>
+                      <v n="Id">3719097617L</v>
+                      <v n="Value">0</v>
+                    </o>
+                    <o>
+                      <v n="Id">1649127785L</v>
+                      <v n="Value">2940</v>
+                    </o>
+                    <o>
+                      <v n="Id">357335551L</v>
+                      <v n="Value">130</v>
+                    </o>
+                    <o>
+                      <v n="Id">2422045748L</v>
+                      <v n="Value">150</v>
+                    </o>
+                    <o>
+                      <v n="Id">2134141914L</v>
+                      <v n="Value">91</v>
+                    </o>
+                    <o>
+                      <v n="Id">3729828405L</v>
+                      <l n="Value" t="ArrayList" cet="NamedStyleFont">
+                        <o>
+                          <v n="FontStyle">0</v>
+                          <v n="AdditionalFontStyle" t="UInt16">0</v>
+                          <v n="ExplicitColor">-16777216</v>
+                          <v n="CanonicalName">"Font-Standard"</v>
+                          <v n="FontName">"Arial"</v>
+                          <v n="FontSize">12</v>
+                          <v n="ScriptIdentification">0</v>
+                          <v n="DoubleFontSize" t="Double">0</v>
+                          <o n="NamedColor" t="NamedStyleColor">
+                            <v n="Color">-16777216</v>
+                            <v n="CanonicalName">"Font-Default-Color"</v>
+                          </o>
+                        </o>
+                      </l>
+                    </o>
+                    <o>
+                      <v n="Id">1337389588L</v>
+                      <v n="Value">"FROM_STYLE"</v>
+                    </o>
+                    <o>
+                      <v n="Id">2678395525L</v>
+                      <v n="Value">1U</v>
+                    </o>
+                    <o>
+                      <v n="Id">390574330L</v>
+                      <v n="Value">"%s"</v>
+                    </o>
+                    <o>
+                      <v n="Id">2597686782L</v>
+                      <v n="Value">false</v>
+                    </o>
+                    <o>
+                      <v n="Id">2477733581L</v>
+                      <v n="Value">"GVL_Warehouse.c_iTOTAL_SHELVES"</v>
+                    </o>
+                    <o>
+                      <v n="Id">2073431371L</v>
+                      <o n="Value" t="FontSizeObject">
+                        <v n="Expression">"48"</v>
+                        <v n="Unit">"pt"</v>
+                      </o>
+                    </o>
+                    <o>
+                      <v n="Id">823443203L</v>
+                      <v n="Value">"43"</v>
+                    </o>
+                  </l>
+                </o>
+                <v n="VisualElementName">"Textfield"</v>
+                <v n="VisualElementTypeName">"VisuFbElemTextfield"</v>
+                <v n="VisualElementIsRectangle">true</v>
+                <v n="VisualElementIdentifier">"GenElemInst_936"</v>
+                <n n="VisualElementOfflinePaintCommands" />
+                <n n="VisualElementFrameInformation" />
+                <d n="VisualElementInputActions" t="Hashtable" />
+                <v n="VisualElementIdentification">{a5f55d53-489e-4a01-aaef-b11aea3be731}</v>
+                <v n="VisualElementOwningObjectGuid">{fb383475-377b-47ef-ae18-25ac8312e701}</v>
+                <a n="LMGuids" et="Guid" />
+                <d n="SubElements" t="Hashtable" />
+                <v n="VisualElementId">917</v>
+                <l n="UserManagementAccessRights" t="ArrayList" />
+              </o>
             </l>
             <v n="BackgroundBitmapId">""</v>
             <v n="BackgroundColor">16777215</v>
@@ -153974,16 +153974,16 @@ CHECKED_OMIT</v>
             </o>
             <v n="DialogDut">{cd122b02-7f5c-49e5-ae4f-1a7c20e4d5ff}</v>
           </o>
-          <v n="LastUsedIdForIdentifier">934</v>
+          <v n="LastUsedIdForIdentifier">936</v>
           <o n="TextDocument" t="TextDocument">
             <a n="TextLines" cet="TextLine">
               <o>
-                <v n="Id">2L</v>
+                <v n="Id">4L</v>
                 <n n="Tag" />
                 <v n="Text">"VAR_IN_OUT"</v>
               </o>
               <o>
-                <v n="Id">3L</v>
+                <v n="Id">5L</v>
                 <n n="Tag" />
                 <v n="Text">"	"</v>
               </o>

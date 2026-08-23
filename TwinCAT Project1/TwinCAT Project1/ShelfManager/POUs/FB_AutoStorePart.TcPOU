@@ -1,235 +1,274 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
   <POU Name="FB_AutoStorePart" Id="{fe3678a7-82e6-4b51-b422-9d540e70683a}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK FB_AutoStorePart
+    <Declaration><![CDATA[(*!
+:summary: Handles automatic storing of parts into the nearest available warehouse shelf.
+:description: Searches sequentially for empty shelves starting from the current robot position, updates the shared FIFO buffer memory, and handles local faults/resets.
+*)
+
+FUNCTION_BLOCK FB_AutoStorePart
 VAR_INPUT
-	// Commands for the FB from the VISU buttons and textfields (Control Panel 1)
+	// Unique identification string of the part to store
 	{attribute 'TcEncoding' := 'UTF-8'}
-    sPartID          : STRING[23];
+    sPartID : STRING[23];
+	// Master system reset trigger for robot position back to shelf 1
+    bGlobalReset : BOOL;
+	// Flag set by MAIN if part ID already exists in storage
+    bDuplicatePartIDFound : BOOL;
+	
+	// Pointers to central GVL buffer memory
+	// Pointer to GVL byte buffer array
+    pFifoMemory : POINTER TO BYTE;
+	// Byte size of GVL buffer array
+    cbFifoMemorySize : UDINT;
+	
 END_VAR
 
 VAR_IN_OUT
-	// Reference to the GVL variables
-	{attribute 'TcEncoding' := 'UTF-8'}
-    arrShelf           : ARRAY[1..42] OF STRING[23];
+	// Master warehouse shelf database
+    {attribute 'TcEncoding' := 'UTF-8'}
+    arrShelf : ARRAY[1..42] OF STRING[23];
+	// Current global robot position (1-42)
     iGlobalShelfNumber : INT;
+	// Count of active occupied shelves
+    iHistoryCount : INT;
+	// Active panel interlock flag (0: Free, 1: Locked)
+    iActivePanel : INT;
+	
+	// Reference to central FIFO memory manager
+	fbFifoBuffer : FB_MemRingBuffer;
 END_VAR
 
 VAR_OUTPUT
-	// displays on Control panel 1 VISU
-	{attribute 'TcEncoding' := 'UTF-8'}
+	// Status/Success output message for VISU display
+    {attribute 'TcEncoding' := 'UTF-8'}
     sMessage : STRING;
-	{attribute 'TcEncoding' := 'UTF-8'}
-	sFaultMessage : STRING;
-	bFaultActive : BOOL; // Activate FAULT when system is in FAULT state (FAULT light in VISU).
+	// Error message output for VISU fault popup
+    {attribute 'TcEncoding' := 'UTF-8'}
+    sFaultMessage : STRING;
+	// Active fault flag driving VISU alarm indicator
+    bFaultActive : BOOL;
 END_VAR
 
 VAR
-    eState           : E_PanelState := E_PanelState.IDLE; // State machine step.
-    iLastStoredIndex : INT := 0; // Pointer keeping track of where the part wsa last saved.
-    bButtonReleased  : BOOL := TRUE; // flag for momentary push button (gatekeeper)
+	// Internal state machine position
+    eState : E_PanelState := E_PanelState.IDLE;
+	// Index of last successfully placed item
+    iLastStoredIndex : INT := 0;
+	// Gatekeeper flag for momentary push button
+    bButtonReleased : BOOL := TRUE;
 
-    
-    // Auto-movement stepper variables
-    tStepTimer       : TON; // Timer to pace the visual movement between steps.
-    iScanCount       : INT; // counter to prevent infinite loops if shelf is full
+    // Stepping timer for 300ms visual movement intervals
+    tStepTimer : TON;
+	// Scan loop counter to detect full warehouse condition
+    iScanCount : INT;
+	
+	// Helper variable for pushing to ring buffer
+	// Local buffer holder for current shelf index
+    iShelfToPush     : INT;
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[// Control Panel : Auto Storage
+      <ST><![CDATA[// Control panel 1 : AutoStorePart Implementation
 
-// Run the stepping timer for stepping state. (state 2) 
-tStepTimer(PT := T#300MS); // configured for 300ms per step to make the movement visible
+tStepTimer(PT := T#300MS);
 
-
-// Main State Machine
 CASE eState OF
-    E_PanelState.IDLE: // Idle State: Wait for a rising edge of the store button
-	// Handled directly by M_PushPlacePart() method
+    E_PanelState.IDLE:
+        // Handled directly by M_PushPlacePart() method
         
-    E_PanelState.VALIDATION: // Validation State (FAULT state): Check if a valid ID was typed
-        IF sPartID = '' THEN
+    E_PanelState.VALIDATION:
+        IF (sPartID = '') THEN
             sFaultMessage := 'If partID not entered, enter it';
-			GVL.iActivePanel := 0; // Release lock on validation failure
-            eState := E_PanelState.FAULT; // Abort and jump straight to the Error Reset state
-		ELSIF GVL.bDuplicatePartIDFound THEN
-			sFaultMessage := 'Part ID already exists!';
-			GVL.iActivePanel := 0; // Release lock on duplicate fault
-			eState := E_PanelState.FAULT;
+            iActivePanel := 0;
+            eState := E_PanelState.FAULT;
+        ELSIF (bDuplicatePartIDFound) THEN
+            sFaultMessage := 'Part ID already exists!';
+            iActivePanel := 0;
+            eState := E_PanelState.FAULT;
         ELSE
-            // Keep the current position as the starting point for the scan
             iScanCount := 0;
-            tStepTimer(IN := FALSE); // Reset step timer
-            eState := E_PanelState.STEPPING; // Proceed to the sequential auto-movement scanner
+            tStepTimer(IN := FALSE);
+            eState := E_PanelState.STEPPING;
         END_IF
-		
-	E_PanelState.STEPPING: // Scanning and stepping state: Check current shelf first, step if occupied.
-        // Immediate Check: If the current shelf is empty, grab it right away
-        IF arrShelf[iGlobalShelfNumber] = '' THEN
-            tStepTimer(IN := FALSE); // Rest timer
-            eState := E_PanelState.EXECUTE; // Go to part placement state
+        
+    E_PanelState.STEPPING:
+        IF (arrShelf[iGlobalShelfNumber] = '') THEN
+            tStepTimer(IN := FALSE);
+            eState := E_PanelState.EXECUTE;
         ELSE
-            // if current shelf is occupied, run the timer to step to the next one.
-            tStepTimer(IN := TRUE); 
+            tStepTimer(IN := TRUE);
             
-            IF tStepTimer.Q THEN
-                tStepTimer(IN := FALSE); // Reset timer for next step
+            IF (tStepTimer.Q) THEN
+                tStepTimer(IN := FALSE);
                 
-                // Step to the next shelf number sequentially
-                iGlobalShelfNumber := iGlobalShelfNumber + 1;
-                
-                // Wrap around back to Shelf 1 if stepped beyond Shelf 42
-                IF iGlobalShelfNumber > 42 THEN
+                iGlobalShelfNumber := (iGlobalShelfNumber + 1);
+                IF (iGlobalShelfNumber > 42) THEN
                     iGlobalShelfNumber := 1;
                 END_IF
                 
-                // Safety watchdog so the scan does not do infinite scan loops looking for an empty shelf.
-                iScanCount := iScanCount + 1;
-                IF iScanCount >= 42 THEN
+                iScanCount := (iScanCount + 1);
+                IF (iScanCount >= 42) THEN
                     sFaultMessage := 'Warehouse is full! Cannot place part.';
                     tStepTimer(IN := FALSE);
-					GVL.iActivePanel := 0; // Release lock on fault
-                    eState := E_PanelState.FAULT; 
+                    iActivePanel := 0;
+                    eState := E_PanelState.FAULT;
                 END_IF
             END_IF
         END_IF
         
-    E_PanelState.EXECUTE: // Part Placement state : Store part ID at current holding position
-        arrShelf[iGlobalShelfNumber] := sPartID; // Save the 23-character part ID
-        iLastStoredIndex := iGlobalShelfNumber; // Save this index as the sequential starting marker
+    E_PanelState.EXECUTE:
+        arrShelf[iGlobalShelfNumber] := sPartID;
+        iLastStoredIndex := iGlobalShelfNumber;
 
-		// FIFO tracking
-		IF GVL.iHistoryCount < 42 THEN
-            GVL.iHistoryCount := GVL.iHistoryCount + 1;
-            GVL.arrHistory[GVL.iHistoryCount] := iGlobalShelfNumber; // Append shelf index to history
-        END_IF
-		
-        sMessage := CONCAT('Stored Part ID:', sPartID);
-		GVL.iActivePanel := 0; // Release lock on completion
-        eState := E_PanelState.IDLE; // Return back to Idle
+        // FIFO tracking using parameter interfaces
+        iShelfToPush := iGlobalShelfNumber;
         
-    E_PanelState.FAULT: // Error reset State: Operational lock until FAULT RESET is pushed
+        fbFifoBuffer.pWrite := ADR(iShelfToPush);
+        fbFifoBuffer.cbWrite := SIZEOF(iShelfToPush);
+        fbFifoBuffer.pBuffer := pFifoMemory;
+        fbFifoBuffer.cbBuffer := cbFifoMemorySize;
+        
+		// Execute push action
+        fbFifoBuffer.A_AddTail(); 
+        
+        IF (fbFifoBuffer.bOk) THEN
+            // Sync current items count
+            iHistoryCount := UDINT_TO_INT(fbFifoBuffer.nCount);
+			 sMessage := CONCAT('Stored Part ID:', sPartID);
+             iActivePanel := 0;
+             eState := E_PanelState.IDLE;   
+        ELSE
+            sFaultMessage := 'FIFO Buffer Overflow Error!';
+            iActivePanel := 0;
+            eState := E_PanelState.FAULT;
+        END_IF
+        
+    E_PanelState.FAULT:
         // Handled directly by M_ResetError() method
+        ELSE
+            eState := E_PanelState.IDLE;	
       
 END_CASE
 
-
 // Priority overrides
-
-// Master Global Reset : Forces position 1, clears errors, and resets state machine to Idle
-IF GVL.bGlobalReset THEN
+IF (bGlobalReset) THEN
     iGlobalShelfNumber := 1;
     eState := E_PanelState.IDLE;
     sMessage := '';
     sFaultMessage := '';
     tStepTimer(IN := FALSE);
-	GVL.iActivePanel := 0; // Release lock
+    iActivePanel := 0;
 END_IF
 
-bFaultActive := (eState = E_PanelState.FAULT); // Fault occured. Keep the fault output synchroniyed with State 4 (Error reset State)
-
-]]></ST>
+bFaultActive := ((eState = E_PanelState.FAULT));]]></ST>
     </Implementation>
     <Method Name="M_ClearDisplay" Id="{36eb43c5-8524-4f7a-8f48-0b5ae33de5e0}">
-      <Declaration><![CDATA[METHOD M_ClearDisplay : BOOL
+      <Declaration><![CDATA[(*!
+:summary: Clears output text displays and status messages for Control Panel 1.
+:description: Resets display message strings back to empty state upon user trigger.
+*)
+METHOD M_ClearDisplay : BOOL
 VAR_INPUT
+	// Input push button command to clear messages
 	bClearDisplay    : BOOL;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF bClearDisplay THEN
-	sMessage := '';
-	M_ClearDisplay := TRUE;
+        <ST><![CDATA[IF (bClearDisplay) THEN
+    sMessage := '';
+    sFaultMessage := '';
+    M_ClearDisplay := TRUE;
 ELSE
-	M_ClearDisplay := FALSE;
+    M_ClearDisplay := FALSE;
 END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="M_PushPlacePart" Id="{ffe02d43-d67a-4994-9b26-e3299a4d93e2}">
-      <Declaration><![CDATA[METHOD M_PushPlacePart : BOOL
+      <Declaration><![CDATA[(*!
+:summary: Triggers the place part command from HMI Control Panel 1.
+:description: Validates button edge transition and initiates state machine execution for storing a new part.
+*)
+METHOD M_PushPlacePart : BOOL
 VAR_INPUT
+	// Input push button command to place part
 	bPushPlacePart   : BOOL;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF eState = E_PanelState.IDLE THEN
-	IF bPushPlacePart AND bButtonReleased THEN
-            bButtonReleased := FALSE;
-			
-			// Check if any panel is currently active
-			IF GVL.iActivePanel = 1 THEN
-				sMessage := 'Another Control Panel is active !';
-				tStepTimer(IN:= FALSE);
-				eState := E_PanelState.IDLE;
-				M_PushPlacePart := FALSE;
-			ELSE
-                GVL.iActivePanel := 1; // Lock this panel
-                eState := E_PanelState.VALIDATION; // Move to validation step	
-				M_PushPlacePart := TRUE;
-			END_IF
-			
-        ELSIF NOT bPushPlacePart THEN
-            bButtonReleased := TRUE; // Set flag back to true, once button is released
-			M_PushPlacePart := FALSE;
-		END_IF
+        <ST><![CDATA[IF (eState = E_PanelState.IDLE) THEN
+    IF ((bPushPlacePart AND bButtonReleased)) THEN
+        bButtonReleased := FALSE;
+            
+        IF (iActivePanel = 1) THEN
+            sMessage := 'Another Control Panel is active !';
+            tStepTimer(IN := FALSE);
+            eState := E_PanelState.IDLE;
+            M_PushPlacePart := FALSE;
+        ELSE
+            iActivePanel := 1;
+            eState := E_PanelState.VALIDATION;
+            M_PushPlacePart := TRUE;
+        END_IF
+            
+    ELSIF (NOT bPushPlacePart) THEN
+        bButtonReleased := TRUE;
+        M_PushPlacePart := FALSE;
+    END_IF
 ELSE
-    M_PushPlacePart := FALSE;	
-END_IF
-]]></ST>
+    M_PushPlacePart := FALSE;  
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="M_ResetError" Id="{4b126b6f-5532-42a8-aaa8-9d483e717ac5}">
-      <Declaration><![CDATA[METHOD M_ResetError : BOOL
+      <Declaration><![CDATA[(*!
+:summary: Resets active fault state and clears fault output messages for Control Panel 1.
+:description: Transitions panel state from FAULT back to IDLE upon user reset command.
+*)
+METHOD M_ResetError : BOOL
 VAR_INPUT
 	bResetError      : BOOL;
 END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF (eState = E_PanelState.FAULT) THEN
-	IF bResetError THEN
-		sFaultMessage := '';
-		GVL.iActivePanel := 0;
-		eState := E_PanelState.IDLE;
-		M_ResetError := TRUE;
-	ELSE
+    IF (bResetError) THEN
+        sFaultMessage := '';
+        iActivePanel := 0;
+        eState := E_PanelState.IDLE;
+        M_ResetError := TRUE;
+    ELSE
         M_ResetError := FALSE;
-	END_IF
+    END_IF
 ELSE
-    M_ResetError := FALSE;	
+    M_ResetError := FALSE;  
 END_IF]]></ST>
       </Implementation>
     </Method>
     <LineIds Name="FB_AutoStorePart">
-      <LineId Id="54" Count="8" />
-      <LineId Id="254" Count="0" />
-      <LineId Id="83" Count="62" />
-      <LineId Id="149" Count="15" />
-      <LineId Id="166" Count="2" />
+      <LineId Id="690" Count="1" />
+      <LineId Id="615" Count="50" />
+      <LineId Id="733" Count="6" />
+      <LineId Id="827" Count="0" />
+      <LineId Id="740" Count="4" />
+      <LineId Id="821" Count="1" />
+      <LineId Id="820" Count="0" />
+      <LineId Id="750" Count="3" />
+      <LineId Id="669" Count="0" />
+      <LineId Id="674" Count="2" />
+      <LineId Id="825" Count="1" />
+      <LineId Id="677" Count="12" />
       <LineId Id="9" Count="0" />
     </LineIds>
     <LineIds Name="FB_AutoStorePart.M_ClearDisplay">
-      <LineId Id="5" Count="1" />
-      <LineId Id="8" Count="2" />
+      <LineId Id="15" Count="5" />
       <LineId Id="7" Count="0" />
     </LineIds>
     <LineIds Name="FB_AutoStorePart.M_PushPlacePart">
-      <LineId Id="5" Count="0" />
-      <LineId Id="8" Count="7" />
-      <LineId Id="24" Count="0" />
-      <LineId Id="16" Count="2" />
-      <LineId Id="25" Count="0" />
-      <LineId Id="19" Count="3" />
-      <LineId Id="26" Count="0" />
-      <LineId Id="37" Count="1" />
-      <LineId Id="30" Count="0" />
-      <LineId Id="7" Count="0" />
+      <LineId Id="65" Count="20" />
       <LineId Id="23" Count="0" />
     </LineIds>
     <LineIds Name="FB_AutoStorePart.M_ResetError">
-      <LineId Id="5" Count="1" />
-      <LineId Id="8" Count="0" />
-      <LineId Id="10" Count="4" />
-      <LineId Id="9" Count="0" />
-      <LineId Id="15" Count="1" />
+      <LineId Id="43" Count="10" />
       <LineId Id="7" Count="0" />
     </LineIds>
   </POU>

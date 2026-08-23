@@ -1,88 +1,137 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
   <POU Name="MAIN" Id="{f3b3bbc9-9d79-4d71-831a-2fc8f21faf93}" SpecialFunc="None">
-    <Declaration><![CDATA[PROGRAM MAIN
+    <Declaration><![CDATA[(*!
+:summary: Main application task coordinating warehouse panel execution and updating HMI state.
+:description: Executes background visual updates for HMI shelf lights, validates global duplicate Part IDs, passes central FIFO memory pointers to panel FBs, and triggers FB methods.
+*)
+PROGRAM MAIN
 VAR
-	i : INT; // Loop counter for background tasks
-	k : INT; // Hel[er loop counter for duplicate check
+	// Loop counter for background tasks
+	i : INT;
+	// Helper loop counter for duplicate check
+	k : INT;
 	
 	// Control Panel Instance
+	// Control Panel 1: Automatic Storer
     fbPanel1 : FB_AutoStorePart;
+	// Control Panel 2: Automatic Unloader
 	fbPanel2 : FB_AutoUnloadPart;
+	// Control Panel 3: Unload by Part ID
 	fbPanel3 : FB_UnloadPartByID;
+	// Control Panel 4: Manual Control Panel
 	fbPanel4 : FB_StoreUnloadByShelfNumber;
+	
+	
+	
     
     // HMI Control Variables for control panel 1
+	// Push button command to trigger part storage
     bVISU_StorePart : BOOL;
+	// Input Part ID string from VISU screen
 	{attribute 'TcEncoding' := 'UTF-8'}
     sVISU_PartID : STRING[23];
+	// Reset error command push button
     bVISU_Panel1Reset : BOOL;
+	// Status message output string for VISU screen
 	{attribute 'TcEncoding' := 'UTF-8'}
     sVISU_Panel1Message : STRING;
+	// Active fault indicator light output
 	bVISU_Panel1FaultLight : BOOL;
-	bVISU_Panel1ClearMsg : BOOL;
+	// Clear display message command push button
+	bVISU_Panel1ClearMsg : BOOL; 
+	// Fault description text output string for VISU popup
 	{attribute 'TcEncoding' := 'UTF-8'}
 	sVISU_Panel1FaultMsg   : STRING;
 	
+	
+	
 	// HMI Control Variables  for cntrol panel 2
-	bVISU_RemovePart : BOOL;
+	// Push button command to remove oldest stored part
+	bVISU_RemovePart : BOOL; 
+	// Output string showing removed Part ID on VISU screen
 	{attribute 'TcEncoding' := 'UTF-8'}
     sVISU_RemovedPartID : STRING;
+	// Clear display message command push button
     bVISU_ClearDisplay : BOOL;
+	// Reset error command push button
     bVISU_Panel2Reset : BOOL;
+	// Status message output string for VISU screen
 	{attribute 'TcEncoding' := 'UTF-8'}
     sVISU_Panel2Message : STRING;
+	// Active fault indicator light output
     bVISU_Panel2FaultLight : BOOL;
 	
+	
+	
 	// HMI Control Variables  for cntrol panel 2
-	bVISU_Panel3GoToShelfAndRemove : BOOL;
+	// Push button command to locate and unload specified Part ID
+	bVISU_Panel3GoToShelfAndRemove : BOOL; 
+	// Input Part ID search string from VISU screen
 	{attribute 'TcEncoding' := 'UTF-8'}
     sVISU_Panel3PartID : STRING[23];
+	// Clear display message command push button
     bVISU_Panel3ClearMsg : BOOL;
+	// Status message output string for VISU screen
 	{attribute 'TcEncoding' := 'UTF-8'}
     sVISU_Panel3Message : STRING;
+	// Fault description text output string for VISU popup
 	{attribute 'TcEncoding' := 'UTF-8'}
     sVISU_Panel3FaultMsg : STRING;
+	// Reset error command push button
     bVISU_Panel3Reset : BOOL;
+	// Active fault indicator light output
     bVISU_Panel3FaultLight : BOOL;
 	
+	
+	
 	// HMI Control Variables for Control Panel 4
-    bVISU_Panel4GoToShelf : BOOL;
-    iVISU_Panel4ShelfNum : INT;
+	// Push button command to move robot to specified shelf number
+    bVISU_Panel4GoToShelf : BOOL; 
+	// Manual shelf index input (1-42) from VISU screen
+    iVISU_Panel4ShelfNum : INT; 
+	// Push button command to place part at active shelf location
     bVISU_Panel4PlacePart : BOOL;
+	// Input Part ID string for manual storage from VISU screen
 	{attribute 'TcEncoding' := 'UTF-8'}
-    sVISU_Panel4PartID : STRING[23];
+    sVISU_Panel4PartID : STRING[23]; 
+	// Push button command to remove part at active shelf location
     bVISU_Panel4RemovePart : BOOL;
+	// Clear display message command push button
     bVISU_Panel4ClearMsg : BOOL;
+	// Status message output string for VISU screen
 	{attribute 'TcEncoding' := 'UTF-8'}
     sVISU_Panel4Message : STRING;
+	// Fault description text output string for VISU popup
 	{attribute 'TcEncoding' := 'UTF-8'}
     sVISU_Panel4FaultMsg : STRING;
-    bVISU_Panel4Reset : BOOL;
+	// Reset error command push button
+    bVISU_Panel4Reset : BOOL; 
+	// Active fault indicator light output
     bVISU_Panel4FaultLight : BOOL;
 		
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[// Background Task: Update the 42 shelf HMI lights based on the active tracker
 FOR i := 1 TO 42 BY 1 DO
-    IF i = GVL.iGlobalShelfNumber THEN
-        GVL.arrShelfLights[i] := TRUE;  // Turn ON active position light
+    IF (i = GVL_Warehouse.iGlobalShelfNumber) THEN
+        GVL_Warehouse.arrShelfLights[i] := TRUE;  // Turn ON active position light
     ELSE
-        GVL.arrShelfLights[i] := FALSE; // Turn OFF all other lights
+        GVL_Warehouse.arrShelfLights[i] := FALSE; // Turn OFF all other lights
     END_IF
 	
 	// If the shelf string is not empty, mark it as occupied (TRUE), otherwise empty (FALSE)
-    IF GVL.arrShelf[i] <> '' THEN
-        GVL.arrShelfOccupied[i] := TRUE;
+    IF (GVL_Warehouse.arrShelf[i] <> '') THEN
+        GVL_Warehouse.arrShelfOccupied[i] := TRUE;
     ELSE
-        GVL.arrShelfOccupied[i] := FALSE;
+        GVL_Warehouse.arrShelfOccupied[i] := FALSE;
     END_IF
 	
 	// Vertical capacity bar
-	IF GVL.iOccupiedShelves >= i THEN
-        GVL.arrBarSegments[i] := TRUE; // Bar becomes Blue
+	IF (GVL_Warehouse.iOccupiedShelves >= i) THEN
+        GVL_Warehouse.arrBarSegments[i] := TRUE; // Bar becomes Blue
     ELSE
-        GVL.arrBarSegments[i] := FALSE; // Bar stays White
+        GVL_Warehouse.arrBarSegments[i] := FALSE; // Bar stays White
     END_IF
 
 END_FOR
@@ -114,23 +163,23 @@ fbPanel4.M_ResetError(bResetError := bVISU_Panel4Reset);
 
 
 // Global Duplicate Check: Check for duplicate PartID before FB execution
-GVL.bDuplicatePartIDFound := FALSE;
+GVL_Warehouse.bDuplicatePartIDFound := FALSE;
 
 // Check Panel 1 Input against all stored warehouse slots
-IF bVISU_StorePart AND (sVISU_PartID <> '') THEN
+IF ((bVISU_StorePart) AND (sVISU_PartID <> '')) THEN
 	FOR k := 1 TO 42 BY 1 DO
-		IF GVL.arrShelf[k] = sVISU_PartID THEN
-			GVL.bDuplicatePartIDFound := TRUE;
+		IF (GVL_Warehouse.arrShelf[k] = sVISU_PartID) THEN
+			GVL_Warehouse.bDuplicatePartIDFound := TRUE;
 			EXIT;
 		END_IF
 	END_FOR
 END_IF
 
 // Check Panel 4 Input against all stored warehouse slots (expect current location is overwriting)
-IF bVISU_Panel4PlacePart AND (sVISU_Panel4PartID <> '') THEN
+IF ((bVISU_Panel4PlacePart) AND (sVISU_Panel4PartID <> '')) THEN
 	FOR k := 1 TO 42 BY 1 DO
-		IF (GVL.arrShelf[k] = sVISU_Panel4PartID) AND (k <> GVL.iGlobalShelfNumber) THEN
-			GVL.bDuplicatePartIDFound := TRUE;
+		IF ((GVL_Warehouse.arrShelf[k] = sVISU_Panel4PartID) AND (k <> GVL_Warehouse.iGlobalShelfNumber)) THEN
+			GVL_Warehouse.bDuplicatePartIDFound := TRUE;
 			EXIT;
 		END_IF
 	END_FOR
@@ -140,19 +189,46 @@ END_IF
 // Function Block Calls : Call all FBs
 // Control Panel 1 FB
 fbPanel1(
+    // Inputs (VAR_INPUT)
     sPartID := sVISU_PartID,
-    arrShelf := GVL.arrShelf,
-    iGlobalShelfNumber:= GVL.iGlobalShelfNumber,
+    bGlobalReset := GVL_Warehouse.bGlobalReset,
+    bDuplicatePartIDFound := GVL_Warehouse.bDuplicatePartIDFound,
+	
+	// FIFO Buffer Memory Pointers
+    pFifoMemory := ADR(GVL_Warehouse.aRingBufferMemory),
+    cbFifoMemorySize := SIZEOF(GVL_Warehouse.aRingBufferMemory),
+    
+    // In/Out References (VAR_IN_OUT)
+    arrShelf := GVL_Warehouse.arrShelf,
+    iGlobalShelfNumber := GVL_Warehouse.iGlobalShelfNumber,
+    iHistoryCount := GVL_Warehouse.iHistoryCount,
+    iActivePanel := GVL_Warehouse.iActivePanel,
+	fbFifoBuffer  := GVL_Warehouse.fbFifoBuffer,
+    
+    // Outputs (VAR_OUTPUT)
     sMessage => sVISU_Panel1Message,
-	sFaultMessage => sVISU_Panel1FaultMsg,
-	bFaultActive => bVISU_Panel1FaultLight
+    sFaultMessage => sVISU_Panel1FaultMsg,
+    bFaultActive => bVISU_Panel1FaultLight
 );
 
 
 // Control Panel 2 FB 
 fbPanel2(
-    arrShelf := GVL.arrShelf,
-    iGlobalShelfNumber:= GVL.iGlobalShelfNumber,
+    // Inputs (VAR_INPUT)
+    bGlobalReset := GVL_Warehouse.bGlobalReset,
+    
+    // FIFO Buffer Memory Pointers
+    pFifoMemory := ADR(GVL_Warehouse.aRingBufferMemory),
+    cbFifoMemorySize := SIZEOF(GVL_Warehouse.aRingBufferMemory),
+    
+    // In/Out References (VAR_IN_OUT)
+    arrShelf := GVL_Warehouse.arrShelf,
+    iGlobalShelfNumber := GVL_Warehouse.iGlobalShelfNumber,
+    iHistoryCount := GVL_Warehouse.iHistoryCount,
+    iActivePanel := GVL_Warehouse.iActivePanel,
+    fbFifoBuffer := GVL_Warehouse.fbFifoBuffer,
+    
+    // Outputs (VAR_OUTPUT)
     sRemovedPartID => sVISU_RemovedPartID,
     sMessage => sVISU_Panel2Message,
     bFaultActive => bVISU_Panel2FaultLight
@@ -160,67 +236,59 @@ fbPanel2(
 
 // Control Panel 3 FB
 fbPanel3(
-    sPartID := sVISU_Panel3PartID,
-    arrShelf := GVL.arrShelf,
-    iGlobalShelfNumber:= GVL.iGlobalShelfNumber,
-    sMessage => sVISU_Panel3Message,
-    sFaultMessage => sVISU_Panel3FaultMsg,
-    bFaultActive => bVISU_Panel3FaultLight
+	// Inputs (VAR_INPUT)
+	sPartID := sVISU_Panel3PartID,
+	bGlobalReset := GVL_Warehouse.bGlobalReset,
+	
+	// FIFO Buffer Memory Pointers
+	pFifoMemory := ADR(GVL_Warehouse.aRingBufferMemory),
+	cbFifoMemorySize := SIZEOF(GVL_Warehouse.aRingBufferMemory),
+	
+	// In/Out References (VAR_IN_OUT)
+	arrShelf := GVL_Warehouse.arrShelf,
+	iGlobalShelfNumber := GVL_Warehouse.iGlobalShelfNumber,
+	iHistoryCount := GVL_Warehouse.iHistoryCount,
+	iActivePanel := GVL_Warehouse.iActivePanel,
+	fbFifoBuffer := GVL_Warehouse.fbFifoBuffer,
+	
+	// Outputs (VAR_OUTPUT)
+	sMessage => sVISU_Panel3Message,
+	sFaultMessage => sVISU_Panel3FaultMsg,
+	bFaultActive => bVISU_Panel3FaultLight
 );
 
 // Control Panel 4 FB
 fbPanel4(
-    iInputShelfNum := iVISU_Panel4ShelfNum,
-    sPartID := sVISU_Panel4PartID,
-    arrShelf := GVL.arrShelf,
-    iGlobalShelfNumber:= GVL.iGlobalShelfNumber,
-    sMessage => sVISU_Panel4Message,
-    sFaultMessage => sVISU_Panel4FaultMsg,
-    bFaultActive => bVISU_Panel4FaultLight
+	// Inputs (VAR_INPUT)
+	iInputShelfNum := iVISU_Panel4ShelfNum,
+	sPartID := sVISU_Panel4PartID,
+	bGlobalReset := GVL_Warehouse.bGlobalReset,
+	bDuplicatePartIDFound := GVL_Warehouse.bDuplicatePartIDFound,
+	
+	// FIFO Buffer Memory Pointers
+	pFifoMemory := ADR(GVL_Warehouse.aRingBufferMemory),
+	cbFifoMemorySize := SIZEOF(GVL_Warehouse.aRingBufferMemory),
+	
+	// In/Out References (VAR_IN_OUT)
+	arrShelf := GVL_Warehouse.arrShelf,
+	iGlobalShelfNumber := GVL_Warehouse.iGlobalShelfNumber,
+	iHistoryCount := GVL_Warehouse.iHistoryCount,
+	iActivePanel := GVL_Warehouse.iActivePanel,
+	fbFifoBuffer := GVL_Warehouse.fbFifoBuffer,
+	
+	// Outputs (VAR_OUTPUT)
+	sMessage => sVISU_Panel4Message,
+	sFaultMessage => sVISU_Panel4FaultMsg,
+	bFaultActive => bVISU_Panel4FaultLight
 );
 
 // Storage Space Indication : Calculation for storage space indication in HMI
 // Calculating occupied and emptz spaces
-GVL.iOccupiedShelves := GVL.iHistoryCount;
-GVL.iEmptyShelves := GVL.iTOTAL_SHELVES - GVL.iHistoryCount;]]></ST>
+GVL_Warehouse.iOccupiedShelves := GVL_Warehouse.iHistoryCount;
+GVL_Warehouse.iEmptyShelves := (GVL_Warehouse.c_iTOTAL_SHELVES - GVL_Warehouse.iHistoryCount);]]></ST>
     </Implementation>
     <LineIds Name="MAIN">
-      <LineId Id="491" Count="22" />
-      <LineId Id="610" Count="2" />
-      <LineId Id="514" Count="0" />
-      <LineId Id="608" Count="1" />
-      <LineId Id="515" Count="0" />
-      <LineId Id="616" Count="0" />
-      <LineId Id="615" Count="0" />
-      <LineId Id="618" Count="1" />
-      <LineId Id="617" Count="0" />
-      <LineId Id="620" Count="0" />
-      <LineId Id="614" Count="0" />
-      <LineId Id="622" Count="1" />
-      <LineId Id="621" Count="0" />
-      <LineId Id="626" Count="0" />
-      <LineId Id="625" Count="0" />
-      <LineId Id="628" Count="3" />
-      <LineId Id="627" Count="0" />
-      <LineId Id="702" Count="1" />
-      <LineId Id="613" Count="0" />
-      <LineId Id="516" Count="21" />
-      <LineId Id="705" Count="0" />
-      <LineId Id="704" Count="0" />
-      <LineId Id="538" Count="8" />
-      <LineId Id="548" Count="0" />
-      <LineId Id="560" Count="3" />
-      <LineId Id="567" Count="4" />
-      <LineId Id="573" Count="3" />
-      <LineId Id="624" Count="0" />
-      <LineId Id="581" Count="4" />
-      <LineId Id="587" Count="3" />
-      <LineId Id="592" Count="0" />
-      <LineId Id="594" Count="0" />
-      <LineId Id="598" Count="4" />
-      <LineId Id="604" Count="0" />
-      <LineId Id="707" Count="0" />
-      <LineId Id="605" Count="2" />
+      <LineId Id="1212" Count="172" />
       <LineId Id="251" Count="0" />
     </LineIds>
   </POU>

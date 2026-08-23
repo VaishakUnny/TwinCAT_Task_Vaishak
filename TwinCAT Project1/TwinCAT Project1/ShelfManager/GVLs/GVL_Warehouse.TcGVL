@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
+  <GVL Name="GVL_Warehouse" Id="{e2bd2e54-4e6e-437b-8eab-2e0711b8a9fd}">
+    <Declaration><![CDATA[(*!
+:summary: Central Global Variable List for warehouse storage data, tracking, and FIFO memory allocations.
+:description: Maintains the master 42-shelf database array, active robot location, system interlocks, visual HMI indication arrays, and raw memory allocations for FB_MemRingBuffer.
+*)
+{attribute 'qualified_only'}
+VAR_GLOBAL
+	// Main database mapping shelf index (1-42) to Part ID string
+	{attribute 'TcEncoding' := 'UTF-8'}
+    arrShelf : ARRAY[1..42] OF STRING[23];
+    
+	// Robot position feedback lights for HMI (TRUE = Active)
+    arrShelfLights : ARRAY[1..42] OF BOOL;
+    
+	// Global active position tracker for the warehouse robot (defaults to 1)
+    iGlobalShelfNumber : INT := 1;
+	
+	// Global master reset command (Resets robot to Shelf 1 and idle states)
+    bGlobalReset : BOOL;
+	
+	
+	// Raw byte memory buffer for entries and Beckhoff headers
+    aRingBufferMemory : ARRAY[0..511] OF BYTE;
+	// Shared Beckhoff MemRingBuffer instance
+    fbFifoBuffer : FB_MemRingBuffer; 
+	// Number of currently occupied shelves
+	iHistoryCount : INT := 0;
+	
+	
+	// Shelf occupancy status flags for HMI (TRUE = Filled, FALSE = Empty)
+	arrShelfOccupied : ARRAY[1..42] OF BOOL;
+	
+	// Total filled shelves calculation for HMI capacity bar display
+	iOccupiedShelves : INT;
+	// Total empty shelves calculation for HMI capacity bar display
+    iEmptyShelves : INT;
+	
+	// HMI vertical capacity bar segment controls (TRUE = Blue/Active, FALSE = White/Inactive)
+	arrBarSegments : ARRAY[1..42] OF BOOL;
+	
+	// System panel interlock flag (0 = Panel Free, 1 = Panel Locked/Busy)
+	iActivePanel : INT := 0;
+	
+	// System-wide duplicate validation flag for incoming Part ID checks
+	bDuplicatePartIDFound : BOOL;
+	
+END_VAR
+
+VAR_GLOBAL CONSTANT
+	// Constant physical shelf limit of the warehouse storage rack
+    c_iTOTAL_SHELVES : INT := 42;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

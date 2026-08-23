@@ -1,14 +1,23 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
   <DUT Name="E_PanelState" Id="{cc5162d4-cf1e-4f2c-9d3b-9af0ea5d0234}">
-    <Declaration><![CDATA[{attribute 'qualified_only'}
+    <Declaration><![CDATA[(*!
+:summary: Defines the operational execution states for warehouse control panel state machines.
+:description: Enumerates the discrete execution phases (IDLE, VALIDATION, STEPPING, EXECUTE, FAULT) governing the lifecycle of panel control routines.
+*)
+{attribute 'qualified_only'}
 {attribute 'strict'}
 TYPE E_PanelState :
 (
-	IDLE := 0, // Waiting for commands across all panels
+	// Waiting for commands across all panels
+	IDLE := 0,
+	// Validating panel ownership and user input parameters
 	VALIDATION := 5,
+	// Visually moving the warehouse robot step-by-step to target shelf
 	STEPPING := 10,
+	// Performing memory pointer reads, updates, and FIFO operations
 	EXECUTE := 15,
+	// Active fault condition state requiring operator reset command
 	FAULT := 20
 );
 END_TYPE
